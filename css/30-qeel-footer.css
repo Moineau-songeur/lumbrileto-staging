@@ -1,0 +1,261 @@
+/*** ------------------------------- ***/
+/*** QUI EST EN LIGNE -------------- ***/
+
+.qeel {
+  background: var(--qeel-fond);
+  border-radius: 50px;
+  padding: 10px;
+  width: var(--largeur-forum);
+  height: 1315px;
+  position: relative;
+}
+
+.qeel-flex:first-child {
+    display: flex;
+    justify-content: center;
+    gap: 160px;
+}
+
+.qeel-flex:nth-child(2) {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 68px;
+    margin-top: -20px;
+}
+
+#qeel_posts, #qeel_members {
+    font-family: "Playfair Display";
+    height: 130px;
+    display: flex;
+    align-items: center;
+    font-size: 30px;
+  text-shadow: 0px 0px 5px white;
+  color: white;
+}
+
+.qeel-left {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* Dernier inscrit */
+#last_user {
+  display: flex;
+  align-items: center;
+  position: relative;
+    background: var(--barre-fond);
+    border-radius: 20px;
+    padding: 15px 20px 20px 20px;
+    width: 462px;
+}
+
+.lastuser_cadre {
+    background-image: var(--qeel-cadre);
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 130px;
+    width: 90px;
+    z-index: 1;
+}
+
+#lastuser_avatar {
+    position: absolute;
+    left: 1px;
+    top: 6px;
+    padding: 15px 20px 20px 20px;
+}
+
+#lastuser_avatar img {
+    width: 83px;
+    height: 124px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+}
+
+#newest_user {
+    color: var(--qeel-nouveau-texte);
+    font-family: "Playfair Display";
+    font-size: 30px;
+    text-align: center;
+    height: 125px;
+    width: 80%;
+    border-radius: 20px;
+    border: 4px solid var(--primaire-pale);
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-left: 20px;
+}
+
+.QEELshout {
+    background: var(--qeel-panneau);
+    border-radius: 30px;
+    width: 462px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+}
+
+/*X connectés :: 1 membre, 0 invisible, 0 invité*/
+#last_connected {
+    padding: 0 40px;
+    height: 172px;
+    overflow: auto;
+}
+
+/*Connectés en ce moment*/
+#online_users {
+    height: 100px;
+    overflow: auto;
+    padding: 0 40px;
+    margin-bottom: 20px;
+}
+
+/*ne pas supprimer*/
+#online_users br {
+  display: none;
+}
+
+.qeel-right {
+  width: 50%;
+  text-align: justify;
+}
+
+.qeel-right-wrap {
+    border-radius: 30px;
+    background: var(--qeel-panneau);
+    width: 96%;
+    padding: 20px 0;
+    height: 425px;
+}
+
+.qeel_titre {
+    font-size: 30px;
+    font-family: "Playfair Display";
+    text-align: center;
+    background: var(--accent-degrade);
+    color: transparent;
+    background-clip: text;
+    font-weight: bold;
+    height: 1.5em;
+}
+
+.qeel-right-groupes {
+    width: 96%;
+    height: 300px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+}
+
+.qeel-right-groupes span {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: "Playfair Display";
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.qeel-k {
+ height: 134px;
+  width: 49px;
+  background: url('https://2img.net/i.imgur.com/lg1IlMx.png');
+  background-repeat: no-repeat;
+  position: relative;
+  color: #560000;
+}
+.qeel-p {
+ height: 166px;
+  width: 51px;
+  background: url('https://2img.net/i.imgur.com/QZUPtYn.png');
+  background-repeat: no-repeat;
+  position: relative;
+  color: #A34F05;
+}
+.qeel-p span {
+    right: 2px;
+    bottom: 14px;
+}
+.qeel-e {
+ height: 116px;
+  width: 50px;
+  background: url('https://2img.net/i.imgur.com/g4QWYQb.png');
+  background-repeat: no-repeat;
+  position: relative;
+  color: #172C53;
+}
+.qeel-r {
+ height: 169px;
+  width: 52px;
+  background: url('https://2img.net/i.imgur.com/VjPZkgB.png');
+  background-repeat: no-repeat;
+  position: relative;
+  color: #1C8182;
+}
+.qeel-r span {
+    right: 3px;
+    bottom: 14px;
+}
+.qeel-g {
+ height: 145px;
+  width: 49px;
+  background: url('https://2img.net/i.imgur.com/XuOKGgu.png');
+  background-repeat: no-repeat;
+  position: relative;
+  color: #532B7C;
+}
+
+.qeel-partos {
+ display: flex;
+  flex-direction: column;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+}
+
+.qeel-partos div {
+  display: flex;
+  gap: 5px;
+}
+
+.qeel-partos>div>div {
+  height: 54.8px;
+  width: 175px;
+  background: var(--qeel-partenaires);
+  color: white;
+  font-family: "Playfair Display";
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qeel-partos div a img { 
+  border: 3px solid white;
+}
+
+/*-------------------------bas de page---------------------------*/
+
+#bottom.links_bar {
+  border: none;
+}
+  
+#bottom.links_bar .right a{
+  color: var(--primaire);
+      
+}

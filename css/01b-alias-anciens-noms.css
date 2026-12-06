@@ -1,0 +1,136 @@
+/* =====================================================================
+ *  ANCIENS NOMS DE VARIABLES  --  couche de compatibilite
+ * ---------------------------------------------------------------------
+ *  A NE PAS UTILISER dans le CSS du forum. Les feuilles 03 a 45
+ *  n'emploient que les noms actuels ; ce fichier n'existe que pour le
+ *  code que NOUS NE POUVONS PAS REECRIRE :
+ *
+ *  1. Le CSS que Forumactif injecte lui-meme sur chaque page, et qui
+ *     n'est pas modifiable depuis le panneau d'administration :
+ *         button, select, input { font-family: var(--font); }
+ *     Sans alias, tous les boutons, listes deroulantes et champs de
+ *     saisie perdent Open Sans et retombent sur la police du navigateur.
+ *
+ *  2. Le contenu ecrit par les membres, qui reste tel quel en base :
+ *     - champ de profil Â« Dialogue en Â» : un membre y a saisi
+ *       var(--headerbot) ;
+ *     - signatures : une signature pose
+ *       color: var(--textColor) et border: 1px solid var(--textColor).
+ *     Ces valeurs sont dans les messages et les profils. Les renommer
+ *     supposerait de modifier le contenu des membres.
+ *
+ *  Un var() qui ne resout pas n'affiche pas d'erreur : la propriete
+ *  reprend simplement sa valeur initiale. Un texte de dialogue devient
+ *  noir, une bordure disparait, et rien ne le signale.
+ *
+ *  Chaque alias pointe vers le nom actuel. La resolution est paresseuse :
+ *  une seule declaration suffit pour les deux themes, puisque le nom
+ *  cible est redefini plus haut selon le theme.
+ *
+ *  Genere par outils/transformations/generer-alias-anciens-noms.ps1
+ *  depuis outils/transformations/palette.psd1. Ne pas editer a la main.
+ * ===================================================================== */
+
+:root {
+  --accentClr: var(--primaire-profond);
+  --asparagus: var(--primaire-pale);
+  --bg: var(--accueil-fond);
+  --blanc: var(--texte);
+  --blcadre: var(--accueil-carte);
+  --body: var(--fond-page);
+  --border: var(--bordure);
+  --c5img: var(--annexes-image);
+  --catlat: var(--categorie-bandeau);
+  --chouette: var(--entete-chouette);
+  --contrastLight: var(--surface-inverse);
+  --contrastLighter: var(--accent-clair);
+  --discord: var(--accueil-discord);
+  --ease: var(--transition);
+  --ease-bounce: var(--transition-rebond);
+  --etoile-50-50: var(--puce-etoile-double);
+  --event1: var(--primaire-fonce);
+  --flechebas: var(--accueil-fleche-bas);
+  --flechehaut: var(--accueil-fleche-haut);
+  --fond-forum: var(--primaire-degrade);
+  --font: var(--police);
+  --foruma: var(--forum-trait);
+  --forumimg: var(--forum-image);
+  --forumnuage: var(--nuage);
+  --gold: var(--accent-clair);
+  --guidebooka2: var(--surface);
+  --guidebookc1: var(--primaire-profond);
+  --guidebookc1a: var(--primaire-clair);
+  --guidebookc1border: var(--accent);
+  --guidebookc1desc: var(--texte-sur-primaire);
+  --guidebookc1img: var(--guidebook-image);
+  --header: var(--entete-titre);
+  --headerbot: var(--entete-mention);
+  --headerfond: var(--entete-fond);
+  --headertxt: var(--texte);
+  --headerwrapafter: var(--entete-ornement);
+  --lettrine: var(--entete-lettrine);
+  --little-size: var(--taille-petite);
+  --lu: var(--accent);
+  --maison1: var(--accueil-maison);
+  --maison2: var(--accueil-maison-survol);
+  --medium-size: var(--taille-moyenne);
+  --memberlist_cadre: var(--membres-cadre);
+  --middleblue: var(--trait-appuye);
+  --navbar: var(--accent-degrade);
+  --navswitch: var(--primaire-fonce);
+  --neutral: var(--surface);
+  --neutralDark: var(--surface);
+  --neutralDarker: var(--surface-appuyee);
+  --noir: var(--surface);
+  --normal-size: var(--taille-normale);
+  --padeco: var(--accueil-decor);
+  --pafond: var(--accueil-visuel);
+  --pd: var(--police-titre);
+  --periwinkle-crayola: var(--primaire);
+  --persosc2img: var(--personnages-image);
+  --persosc2span: var(--entete-mention);
+  --pint: var(--accueil-pinterest);
+  --pint2: var(--accueil-pinterest-survol);
+  --police-spe-font: var(--police-affiche);
+  --postbtnbg: var(--surface-alt);
+  --postbtncolor: var(--texte);
+  --postsep: var(--formulaire-trait);
+  --proborder: var(--profil-bordure);
+  --procadre: var(--profil-cadre);
+  --prodegrade-bleu: var(--profil-degrade);
+  --profondavatar: var(--profil-fond-avatar);
+  --proirl: var(--profil-compte-texte);
+  --pronuages: var(--nuage);
+  --prostats: var(--profil-stats-texte);
+  --qeelcadre: var(--qeel-cadre);
+  --qeelfond: var(--qeel-fond);
+  --qeelnewestusertxt: var(--qeel-nouveau-texte);
+  --qeelpartos: var(--qeel-partenaires);
+  --qeelright: var(--qeel-panneau);
+  --semitransparent1: var(--surface-voile);
+  --shadowBox: var(--ombre);
+  --star1: var(--etoile);
+  --star1rp: var(--puce-etoile);
+  --star2: var(--etoile-alt);
+  --star2rp: var(--puce-etoile-alt);
+  --straw: var(--accent);
+  --sujanswerbg: var(--sujet-repondre);
+  --sujsstitbg: var(--surface-alt);
+  --sujsstitborder: var(--accent-clair);
+  --sujsstittext: var(--sujet-soustitre-texte);
+  --sujstar: var(--etoile);
+  --sujtitbg: var(--sujet-titre-fond);
+  --sujtith2: var(--primaire-pale);
+  --sujtitimg: var(--sujet-titre-image);
+  --sujtitlink: var(--sujet-titre-lien);
+  --textColor: var(--texte-doux);
+  --titre2: var(--primaire-clair);
+  --topbar: var(--barre-fond);
+  --ts: var(--primaire-fonce);
+  --txt1: var(--accueil-doux);
+  --txt2: var(--accueil-titre);
+  --txt3: var(--texte-sur-primaire);
+  --txt4: var(--accueil-legende);
+  --updown: var(--barre-fond);
+  --updownborder: var(--barre-trait);
+}

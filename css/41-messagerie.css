@@ -1,0 +1,293 @@
+/*---------------------- MESSAGERIE ----------------------------*/
+ #main-content #privmsg_list {
+    margin-top:0px;
+    margin-bottom:0px;
+    border: double 30px transparent;
+    border-radius: 50px;
+    background-image: linear-gradient(var(--surface), var(--surface)), var(--entete-fond);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-clip: content-box,border-box;
+    background-origin: border-box;
+}
+
+#main-content #privmsg_list h1.page-title {
+    margin-top:0px;
+    margin-bottom:0px;
+  border-top-left-radius:20px;
+  border-top-right-radius:20px;
+}
+
+
+ul.topiclist li {
+    display: block;
+    margin: 0;
+    color: var(--blanc-casse);
+}
+
+ul.topiclist dt,ul.topiclist dd.dterm {
+    display: block;
+    float: left;
+    font-size: 14px;
+    padding: 18px;
+    width: 52%
+}
+
+ul.topiclist dfn {
+    display: none
+}
+
+
+ul.forums li.row dl {
+    background-position: left 24px top 50%;
+    min-height: 0 px;
+    padding: 0;
+    position: relative;
+    background-size: 33px 33px
+}
+
+
+
+ul.topics .row dt,ul.topics .row dd.dterm {
+    padding: 9px 18px 9px 81px;
+    display: block;
+    float: left;
+    width: 52%
+}
+
+ul.topics dd {
+    display: block;
+    float: left
+}
+
+ul.forums {
+    background-color: var(--blanc-pur);
+    background-image: none;
+    border-radius: 0 0 3px 3px;
+    overflow: hidden;
+    transition-duration: 360ms
+}
+
+ul.forums dl.icon dd.dterm>div {
+    margin-left: 63px
+}
+
+li.header dl.icon {
+    min-height: 0
+}
+
+li.header dl.icon dt,li.header dl.icon dd.dterm {
+    padding-left: 18px
+}
+
+li.header dt {
+    font-weight: 500
+}
+
+dl.icon {
+    min-height: 35px;
+    /* left 12px, et non 24px : 03-preset.css imposait cette valeur par un qui gagnait malgre l'ordre. Rapatriee ici sans,
+       plus rien ne la conteste. */
+    background-position: left 12px top 50%;
+    background-repeat: no-repeat;
+    background-size: 33px 33px;
+    height: auto
+}
+
+dl.icon dt,dl.icon dd.dterm {
+    background-repeat: no-repeat;
+    background-position: right 0 bottom 9px
+}
+
+li.header dt,li.header dd {
+    line-height: 1;
+    color: var(--blanc-pur);
+    font-size: 1.3rem;
+    font-family: 'Calibri','Roboto',sans-serif,'Calibri','Roboto',sans-serif;
+    text-transform: 500
+}
+
+li.row {
+    border-color: var(--gris-fond);
+    border-style: solid;
+    border-width: 3px 0 0;
+  background: var(--surface);
+}
+
+ul.topiclist dd {
+    display: block;
+    float: left;
+    padding: 18px 0
+}
+
+ul.topiclist li.header dl dd {
+    border: none
+}
+
+ul.topiclist dd.searchby span,ul.topiclist dd.info span,ul.topiclist dd.time span,dd.redirect span,dd.moderation span {
+    display: block;
+    padding-left: 5px
+}
+
+ul.pmlist dt {
+    padding-left: 81px
+}
+
+li.row:hover dd {
+    border-left-color: var(--gris-fond)
+}
+
+ul.topiclist dl:after {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden
+}
+
+dd.mark {
+    float: right !important;
+    width: 12%;
+    text-align: center;
+}
+
+.forabg dl {
+    display: inherit;
+}
+
+li.topiclist_header {
+    background: var(--accent-degrade);
+}
+
+.left-box {
+    float: left;
+    width: auto;
+    text-align: left;
+    word-break: break-word
+}
+
+.right-box {
+    float: right;
+    width: auto;
+    text-align: right
+}
+
+.privmsgflex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.privmsgflex .clear {
+  display: none;
+}
+
+
+.privmsgflex {
+   background: var(--surface);
+   height: 40px;
+    border-radius:20px;
+  margin-top: 20px;
+}  
+ 
+.left-box {
+   padding: 10px;
+}
+
+.right-box {
+   padding: 5px 10px;
+  
+}
+
+.pmlist {
+    background: var(--surface);
+ 
+}
+
+#privmsgs-menu {
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content: center;
+    background: var(--primaire-fonce); 
+    padding: 20px;
+    list-style: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 23px;
+ border-top-left-radius:20px;
+ border-top-right-radius:20px;
+}
+
+#privmsgs-menu > li {
+    display: block;
+    padding: 0 15px;
+}
+
+#privmsgs-menu a {
+    color: var(--blanc-casse);
+    text-decoration: none;
+      font-weight: 100;
+}
+
+
+
+#privmsgs-menu img,
+#privmsgs-menu i,
+.postprofile-contact {
+  display:none;
+   
+}
+
+#privmsgs-menu > li:last-of-type:after {
+    display: none;
+}
+
+#privmsgs-menu .active {
+    background: none;
+   color: var(--blanc-casse) !important;
+  font-style: italic !important;
+}
+
+.pm-actions .button-round[class^="ion-"]:before {
+    display: none;
+}
+
+.pm-actions .button-round[class^="ion-"]:after {
+    content: 'Écrire un mp';
+}
+
+.pm-actions {
+    float: none;
+    text-align: right;
+}
+
+.pm-actions .button-round {
+    display: inline-block;
+    width: auto;
+    height: 30px;
+    margin: 18px 0;
+    padding: 0 20px;
+    border-radius: 30px;
+    font-family: Bebas Neue;
+    font-size: 20px;
+    line-height: 30px;
+    color: var(--blanc-casse);
+    background-color: var(--accent);
+  font-weight: 100;
+}
+
+.post {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.postbody .profile-icons a {
+    border: none;
+    border-radius: 0;
+    background: var(--accent);
+    box-shadow: none;
+}
+
+[data-color-scheme="saison"] #main-content #privmsg_list {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}

@@ -1,0 +1,237 @@
+.POSTtit {
+  margin: 0;
+  text-align: center;
+  font-family: 'Playfair Display';
+  font-size: 34px;
+  color: var(--entete-mention);
+  text-shadow: 3px 0px 0px var(--blanc-pur);
+}
+
+[data-color-scheme="dark"] .POSTtit {text-shadow: none;}
+
+.POSThead {
+  display: flex;
+  background: var(--barre-fond);
+  margin-bottom: 8px;
+  padding: 15px 20px;
+  border-radius: 30px;
+  border-bottom-left-radius: 0px;
+  align-items: center;
+}
+.POSThead label {
+  color: var(--blanc-pur);
+}
+.POSThead input[type="text"] {
+  width: 39%;
+  margin-right: 20px;
+  background: var(--fond-page);
+  border-radius:30px;
+}
+.POSTsep {
+  height: 55px;
+  background-image: var(--formulaire-trait);
+  background-repeat: no-repeat;
+  background-position: 50%;
+  margin: 8px 0;
+  position: relative;
+}
+.POSTsep #POSTsur {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  background: var(--fond-page);
+    padding-left: 30px;
+}
+.POSThead input[type="text"][name="description"] {
+  margin-right: 0px;
+}
+.POSThead label {
+  font-family: Bebas Neue;
+  font-size: 20px;
+}
+.POSTbody {
+  display: flex;
+    justify-content: space-between;
+}
+.POSTbody #message-box {
+  order: -1;
+  margin-right: 8px;
+}
+.POSTbody div[style^="text-align:center"] {
+  display: none;
+}
+.POSTbody #message-box textarea {
+    height: 337px;
+  width:698px !important;
+}
+.POSTbody #message-box #textarea_content {
+  width: 100% !important;
+}
+.POSTbody #message-box .left-box,
+.POSTbody #message-box > br {
+  display: none;
+}
+.POSTbody #smileyContainer iframe {
+  width: 100%;
+  height: 230px;
+}
+.POSTbody #smileyContainer {
+  background: var(--accent-degrade);
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+  padding: 30px 15px;
+}
+.POSTbtn {
+  margin-top: 10px;
+  background: var(--barre-fond);
+  padding: 30px 15px;
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+  gap: 10px;
+  justify-content: center;
+  display: flex;
+}
+.POSTbtn label.button2 {
+  cursor:pointer;
+}
+.POSTbtn input[type="submit"], .POSTbtn .button, .POSTbtn .button1, .POSTbtn .button2 {
+  background: var(--surface-alt);
+  color: var(--texte);
+  margin:0;
+}
+
+.sceditor-group {
+  background: none;
+  border: none;
+  
+}  
+
+.POSTquick  .sceditor-container {
+    border-top-left-radius: 30px;
+}
+
+.sceditor-container {
+    border-bottom-left-radius: 30px;
+  background-color : var(--surface);
+    --noir-editor: var(--surface);
+    --blanc-editor: var(--texte);
+    background-color : var(--noir-editor);
+  border-color: transparent;
+  overflow:hidden;
+    
+}
+
+.sceditor-container textarea {
+    background-color : var(--noir-editor);
+    color: var(--blanc-editor);
+    background-image: none;
+}
+
+div.sceditor-toolbar {
+    border-bottom: none;
+    background-color: var(--primaire-fonce);
+    padding: 10px;
+}
+
+.sceditor-button.active,
+.sceditor-button:active,
+.sceditor-button:hover {
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.sceditor-button div{
+    color: transparent;
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+#sceditor_smilies {
+    /* Citait var(--semi-transparent), qui n'a jamais existe -- la variable
+       definie s'appelle --semitransparent1 (aujourd'hui --surface-voile).
+       Une substitution invalide fait retomber la propriete sur sa valeur
+       initiale : ce fond est donc transparent depuis toujours. On l'ecrit
+       tel quel pour ne rien changer. Pour retablir l'intention d'origine :
+       background: var(--surface-voile); */    background: transparent;
+}
+
+
+/* =====================================================================
+ *  Repli des sections de la page de rédaction
+ * ---------------------------------------------------------------------
+ *  La page de rédaction empile sept panneaux — dés, pièces jointes,
+ *  ajout de pièce jointe, options, calendrier, référencement, sondage —
+ *  sous le champ du message. Chacun porte un titre .h3.forum-hideable.
+ *
+ *  Un widget de repli existait en JavaScript, mais SANS aucune règle de
+ *  style : il ajoutait trois div invisibles par titre et basculait des
+ *  classes que personne ne lisait. Voici la partie qui manquait.
+ *
+ *  Le principe tient en une règle : quand le titre porte .forum-hidden,
+ *  tout ce qui le SUIT dans son .block disparaît. Le JavaScript ne fait
+ *  donc que basculer une classe — pas d'élément injecté, rien à défaire.
+ * ===================================================================== */
+
+.forum-hideable {
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;   /* un double-clic ne doit pas selectionner le titre */
+    transition: color 0.2s ease;
+}
+
+/* Le titre s'eclaircit au survol : sans cela, rien ne dit qu'une ligne de
+   titre est cliquable. */
+.forum-hideable:hover,
+.forum-hideable:focus-visible {
+    color: var(--primaire-profond);
+}
+
+/* Le chevron suit le TEXTE du titre, il n'est pas plaque a droite du bloc.
+   Il l'etait au depart, et l'auteure ne le voyait pas : la ligne de titre
+   fait un millier de pixels, le chevron se retrouvait a l'autre bout,
+   sans lien visible avec le mot qu'il commande.
+
+   C'est un carre dont on ne garde que deux bords : il pointe vers le bas
+   quand la section est ouverte, vers le haut quand elle est repliee, et
+   prend la couleur du titre par currentColor. */
+.forum-hideable::after {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 14px;
+    margin-bottom: 4px;
+    border-right: 3px solid currentColor;
+    border-bottom: 3px solid currentColor;
+    transform: rotate(45deg);
+    vertical-align: middle;
+    transition: transform 0.2s ease, margin-bottom 0.2s ease;
+}
+
+.forum-hideable.forum-hidden::after {
+    transform: rotate(-135deg);
+    margin-bottom: -2px;
+}
+
+/* La règle qui fait tout le travail. */
+.forum-hideable.forum-hidden ~ * {
+    display: none;
+}
+
+/* Le titre reste atteignable au clavier : le JavaScript lui pose
+   tabindex="0", et le contour de focus doit rester visible. */
+.forum-hideable:focus-visible {
+    outline: 2px solid var(--primaire);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .forum-hideable::after { transition: none; }
+}

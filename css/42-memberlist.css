@@ -1,0 +1,427 @@
+/* LISTE DES MEMBRES */
+#main-content #search_list,
+#main-content #memberlist_body {
+    margin: 40px 0 0 0;
+    border: double 30px transparent;
+    border-radius: 50px;
+    background-image: linear-gradient(var(--surface), var(--surface)), var(--entete-fond);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-clip: content-box,border-box;
+    background-origin: border-box;
+}
+
+#main-content #search_list h1.page-title,
+#memberlist_body h1.page-title {
+  margin-top:0;
+  border-top-left-radius:20px;
+  border-top-right-radius:20px;
+}
+
+#memberlist_body .filtres {
+  display: flex;
+  align-items: center;
+  gap: 15px 10px;
+  padding: 25px 30px;
+}
+
+#memberlist_body .filtres p {
+  margin: 0;
+  margin-left: -10px;
+}
+
+#memberlist_body .quicksearch {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--primaire-clair);
+  padding: 6px 4px;
+  color: var(--texte);
+  font-size: 15px;
+  width: 150px;
+}
+
+#memberlist_body .quicksearch::placeholder {
+  color: var(--texte-sourd);
+}
+
+#memberlist_body .filtre-ligne {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+#memberlist_body .filtre-label {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--texte);
+  white-space: nowrap;
+}
+
+/* Cartouches en pilule : de vrais <select>. */
+#memberlist_body .filtre-select {
+  background: transparent;
+  border: 1px solid var(--primaire-clair);
+  border-radius: 999px;
+  color: var(--texte);
+  font-family: var(--police);
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+#memberlist_body .filtre-select:hover,
+#memberlist_body .filtre-select:focus {
+  border-color: var(--accent-clair);
+  outline: none;
+}
+
+#memberlist_body .filtre-select option {
+  color: var(--texte);
+  background: var(--surface);
+  text-align: left;
+}
+
+.MEMpage {
+    width: 100%;
+    text-align: center;
+  margin-top: 30px;
+}
+
+.MEM {
+    display: inline-block;
+    width: 200px;
+    height: 350px;
+    margin: 20px 20px 70px 20px;
+    text-align: center;
+  position: relative;
+  
+}
+
+.MEMcadre { 
+  position: absolute;
+  margin-top: -350px;
+  margin-left: -5px;
+  z-index: 10;
+   height: 423px;
+    width: 220px;
+  
+background-image: var(--membres-cadre);
+  background-size: 220px 423px;
+  
+}
+
+
+.MEMava img {
+  position: relative;
+  z-index: 1;
+ height: 320px;
+    margin: -2px;
+    border-radius: 30px 30px 0 0;
+  
+}
+
+.MEMp {
+    z-index: 11;
+    position: relative;
+  margin-top: -65px;
+    padding: 20px 15px;
+   font-style: italic;
+    font-weight: lighter;
+    letter-spacing: -0.5px;
+    
+}
+
+.MEMhr {
+    width: 90%;
+    height: 2px;
+    margin: 2px auto 5px auto;
+    border-bottom: 1px solid var(--texte);
+}
+
+.MEM a span strong {
+    font-weight: bold;
+}
+
+.MEM a {
+    color: var(--texte);
+}
+
+.MEMmp img {
+  display: none;
+}
+
+.MEMmp a[href^="/privmsg"] {
+  position: absolute;
+  top:0;
+  left:0;
+  height:100%;
+  width:100%;
+}
+
+.MEMmp {
+    position: absolute;
+    top: -26px;
+    left: 39%;
+    z-index: 20;
+}
+
+.MEMmp:after {
+    content: 'MP';
+    display: flex;
+  align-items:center;
+  justify-content:center;
+    z-index: 12;
+    width: 55px;
+    height: 55px;
+    font-family: Bebas Neue;
+    font-size: 24px;
+}
+
+.MEMposts {
+    z-index: 10;
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    margin: 10px 0 0 70px;
+    padding-top: 9px;
+    border-radius: 65px;
+    font-family: Bebas Neue;
+  color: var(--blanc-pur);
+    font-size: 24px;
+    line-height: 24px;
+
+}
+
+/* SUJETS SURVEILLES / FAVORIS / BROUILLONS -----------------------------
+   Ces onglets du profil (Sujets surveilles, Favoris, Brouillons) ne
+   passent par aucun template a nous : Forumactif y sert un tableau brut,
+   sans affectation possible (voir CLAUDE.md, "resultats de recherche").
+   Tout l'habillage se fait donc ici, en ciblant les classes de ce tableau --
+   en reprenant telles quelles les valeurs de .LISTtit/.LISTvues/.LISTreps/
+   .LISTlast/.LISTdate/.LISTdesc (22-liste-sujets.css), la vraie liste des
+   sujets d'un forum : c'est elle que ces onglets doivent imiter.
+
+   Colonnes telles que Forumactif les sert (1-indexees, comptees dans
+   l'ordre du tableau) : 1 icone, 2 titre+bloc mobile, 3 forum, 4 reponses,
+   5 auteur (doublon), 6 vues, 7 dernier message, 8 case a cocher. On garde
+   les colonnes 4/6/7 -- brutes, sans libelle -- plutot que les versions
+   avec libelle du bloc mobile, plus faciles a habiller en pastille. Une
+   grille (plutot qu'un flex + order) fixe une bonne fois la place de
+   chaque colonne, sans dependre de la largeur variable des textes. */
+#cp-main table#memberlist thead {
+  display: none;
+}
+
+#cp-main table#memberlist tbody tr {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 50px 50px auto auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 6px;
+  padding: 15px 0px;
+  margin: 0 -30px;
+}
+
+/* L'icone "nouveaux messages" (1) ne dit rien d'utile ici : retiree. */
+#cp-main table#memberlist tbody td:first-child {
+  display: none;
+}
+
+#cp-main table#memberlist tbody td:nth-child(2) {
+  grid-row: 1;
+  grid-column: 1;
+  min-width: 0;
+}
+
+/* Titre en pastille degradee, dans le prolongement du bord de la carte --
+   d'ou le coin gauche carre (la ligne l'aligne dessus via margin negatif)
+   et le calibri droit plutot que l'italique de .LISTtit. */
+#cp-main table#memberlist .topictitle {
+  display: inline-block;
+  font-family: "calibri";
+  text-transform: uppercase;
+  font-weight: normal;
+  padding: 6px 30px;
+  border-radius: 0px 12px 12px 0px;
+  background-image: linear-gradient(90deg, var(--accent-clair), var(--accent));
+  color: var(--surface);
+}
+
+/* Vues (6) et Reponses (4) : les deux memes pastilles rondes que
+   .LISTvues/.LISTreps, avec la meme image d'etoile en fond -- vues en
+   premier, comme sur la liste des sujets. */
+#cp-main table#memberlist tbody td:nth-child(6) {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+#cp-main table#memberlist tbody td:nth-child(4) {
+  grid-row: 1;
+  grid-column: 3;
+}
+
+#cp-main table#memberlist tbody td:nth-child(4),
+#cp-main table#memberlist tbody td:nth-child(6) {
+  width: 50px;
+  height: 50px;
+  box-sizing: border-box;
+  border-radius: 50px;
+  padding-top: 12px;
+  text-align: center;
+  -webkit-mask-image: var(--forme-etoile);
+  -webkit-mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--forme-etoile);
+  mask-size: cover;
+  mask-repeat: no-repeat;
+  background-color: var(--puce-etoile-double);
+  line-height: 1.5;
+  font-family: "Bebas Neue";
+  font-size: 20px;
+  text-shadow: 2px 1px 2px rgba(0, 0, 0, 0.1);
+  color: var(--blanc-casse);
+}
+
+/* Dernier message (7) : date et dernier posteur, chacun dans sa propre
+   pastille -- comme .LISTlast/.LISTdate, deux blocs distincts et non un
+   seul. Le texte brut ne les separe que par un <br>, sans balise a part :
+   les deux fonds sont donc dessines en generatif (::before/::after),
+   chacun cale sur sa moitie de hauteur, et le <br> gagne un peu de marge
+   pour laisser un vrai espace entre les deux. */
+#cp-main table#memberlist tbody td:nth-child(7) {
+  grid-row: 1;
+  grid-column: 4;
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  padding: 4px 16px;
+  color: var(--blanc-casse);
+  font-size: 11px;
+  line-height: 30px;
+  text-align: center;
+}
+
+/* La taille d'origine de l'icone (venue du plugin) grandissait la ligne
+   au-dela de son texte et poussait "Allora Vent-Doux" hors de sa
+   pastille : on la ramene a la hauteur du texte. */
+#cp-main table#memberlist tbody td:nth-child(7) img {
+  height: 10px;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* Hauteurs fixes (et non un pourcentage de la cellule) : le <br> entre les
+   deux lignes n'ajoute lui-meme aucun espace (Chrome l'ignore, meme en
+   display:block), donc l'ecart entre les deux pastilles ne peut venir que
+   d'un interligne (line-height) plus grand que leur propre hauteur -- 8px
+   de plus ici, centre autour de chaque ligne de texte. */
+#cp-main table#memberlist tbody td:nth-child(7)::before,
+#cp-main table#memberlist tbody td:nth-child(7)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22px;
+  border-radius: 12px;
+  background: var(--primaire-fonce);
+  z-index: -1;
+}
+
+#cp-main table#memberlist tbody td:nth-child(7)::before {
+  top: 8px;
+}
+
+#cp-main table#memberlist tbody td:nth-child(7)::after {
+  bottom: 8px;
+}
+
+#cp-main table#memberlist tbody td:nth-child(7) a {
+  color: var(--blanc-casse);
+}
+
+/* Le bloc mobile reprend les memes informations que les pastilles
+   ci-dessus : masque pour ne pas les doubler. */
+#cp-main table#memberlist .mobile-visible {
+  display: none;
+}
+
+/* Auteur (5, le doublon) et forum (3) : la ligne "par X dans Y" sous le
+   titre, a l'image de .LISTdesc -- meme italique, meme graisse fine. Le
+   degrade de fondu de .LISTdesc n'est pas repris : il sert a estomper le
+   texte sous l'avatar rond de la liste des sujets, absent ici. */
+#cp-main table#memberlist tbody td:nth-child(5),
+#cp-main table#memberlist tbody td:nth-child(3) {
+  grid-row: 2;
+  font-style: italic;
+  font-weight: lighter;
+  letter-spacing: -0.5px;
+  font-size: 13px;
+  color: var(--texte-doux);
+}
+
+#cp-main table#memberlist tbody td:nth-child(5) {
+  margin-left: 30px;
+  grid-column: 1 / 3;
+}
+
+#cp-main table#memberlist tbody td:nth-child(3) {
+  grid-column: 3 / 5;
+}
+
+#cp-main table#memberlist tbody td:nth-child(3) a {
+  color: var(--accent);
+}
+
+#cp-main table#memberlist tbody td:nth-child(5)::before {
+  content: "par ";
+}
+
+/* Le point median reprend celui qui separe, sur la liste des sujets,
+   l'auteur du sous-titre du sujet (voir .LISTsoustitre). */
+#cp-main table#memberlist tbody td:nth-child(3)::before {
+  content: "· dans ";
+  color: var(--texte-doux);
+}
+
+#cp-main table#memberlist tbody td:last-child {
+  grid-row: 1 / 3;
+  grid-column: 5;
+  align-self: center;
+}
+
+#cp-main table#memberlist tbody td:last-child input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Pagination et bouton "Arreter de surveiller..." cote a cote, comme sur
+   la maquette, au lieu de l'un sous l'autre. Tous deux sont freres directs
+   du <form> (avec le titre et le panneau) : :has() cible ce seul <form>,
+   celui qui contient le tableau de cette page, sans toucher aux autres
+   pages du profil qui partagent #cp-main. */
+#cp-main:has(table#memberlist) form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#cp-main:has(table#memberlist) form > * {
+  flex: 1 1 100%;
+}
+
+#cp-main:has(table#memberlist) form > p.pagination,
+#cp-main:has(table#memberlist) form > fieldset.submit-buttons {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+[data-color-scheme="saison"] #main-content #search_list, [data-color-scheme="saison"] #main-content #memberlist_body {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}

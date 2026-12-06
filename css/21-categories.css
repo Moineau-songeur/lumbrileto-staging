@@ -1,0 +1,847 @@
+/*** CATEGORIES -------------------- ***/
+
+.category {
+  margin-bottom: 25px;
+}
+
+.cate_title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 0 20px;
+    position: relative;
+}
+
+/* Le fond en degrade et le nuage ont disparu : le titre respire
+   directement sur la page. Une categorie sur deux passe le titre a
+   droite (le trait fin de l'autre cote a chaque fois), comme demande. */
+.category:nth-of-type(even) .cate_title {
+    flex-direction: row-reverse;
+}
+
+.cate_title .cate-trait {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--forum-trait);
+}
+
+/* Sur une page de categorie a part entiere (ex. /c2-personnage), Forumactif
+   sert le meme conteneur .cate_title mais avec un <h1> (titre de la page)
+   au lieu du <h2> de l'accueil, et une <div class="catenuage"> vide (residu
+   de l'ancien design) a la place du .cate-trait. Cette page n'a pas de
+   gabarit a nous (comme la messagerie ou les resultats de recherche, voir
+   plus haut) : on vise directement ce que Forumactif genere. */
+.cate_title .catenuage {
+    display: none;
+}
+
+/* Titre d'une catégorie */
+.cate_title h2,
+.cate_title h1 {
+    flex: 0 0 auto;
+    margin: 0;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.01em;
+    font-family: var(--police-titre);
+    font-size: 40px;
+    color: var(--accueil-legende);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}
+
+/* Etincelle devant le titre, reprise de la maquette (icone "sparkle") :
+   un masque CSS plutot qu'une image, pour pouvoir la colorer avec le
+   jeton du theme comme n'importe quel autre element. */
+.cate_title h2::before,
+.cate_title h1::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    vertical-align: -3px;
+    background-color: var(--profil-compte-texte);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208 144a15.78 15.78 0 0 1-10.42 14.94L146 178l-19 51.62a15.92 15.92 0 0 1-29.88 0L78 178l-51.62-19a15.92 15.92 0 0 1 0-29.88L78 110l19-51.62a15.92 15.92 0 0 1 29.88 0L146 110l51.62 19A15.78 15.78 0 0 1 208 144m-56-96h16v16a8 8 0 0 0 16 0V48h16a8 8 0 0 0 0-16h-16V16a8 8 0 0 0-16 0v16h-16a8 8 0 0 0 0 16m88 32h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208 144a15.78 15.78 0 0 1-10.42 14.94L146 178l-19 51.62a15.92 15.92 0 0 1-29.88 0L78 178l-51.62-19a15.92 15.92 0 0 1 0-29.88L78 110l19-51.62a15.92 15.92 0 0 1 29.88 0L146 110l51.62 19A15.78 15.78 0 0 1 208 144m-56-96h16v16a8 8 0 0 0 16 0V48h16a8 8 0 0 0 0-16h-16V16a8 8 0 0 0-16 0v16h-16a8 8 0 0 0 0 16m88 32h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
+}
+
+/* drop-shadow, pas box-shadow : suit le contour de l'etoile decoupee par
+   le masque, une boite lumineuse carree n'aurait pas ce rendu de halo. */
+[data-color-scheme="dark"] .cate_title h2::before,
+[data-color-scheme="dark"] .cate_title h1::before {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)) drop-shadow(0 0 6px gold) drop-shadow(0 0 10px gold);
+}
+
+#c1 .forums, #c2 .forums, #c5 .forums {
+    width: 50%;
+}
+
+/* conteneur d'un forum*/
+.forum {
+    margin-bottom: 25px;
+    background: var(--surface);
+    padding: 10px;
+    border-radius: 30px;
+  position: relative;
+}
+
+.forum:last-child {
+  margin-bottom: 0;
+}
+
+.forumnuage {
+    background: var(--nuage);
+    height: 171px;
+    width: 113px;
+    position: absolute;
+    background-size: cover;
+    transform: rotate(90deg);
+    left: 29px;
+    bottom: -30px;
+    border-radius: 0 0 30px 0;
+}
+
+.sscategory .forum:nth-of-type(even) .forumnuage,
+#c3 .forum:nth-of-type(even) .forumnuage {
+    transform: none;
+    right: 0;
+    left: auto;
+    bottom: 0;
+}
+
+#c1 .guidebook {
+    width: 50%;
+    background: var(--primaire-profond);
+  position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#c1 .guidebook:after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--guidebook-image);
+  background-size: cover;
+  height: 400px;
+  width: 100%;
+  border-radius: 0 0 30px 30px;
+}
+
+#c1 .guidebook>div {
+   text-align: center;
+    border: 3px solid var(--accent);
+    border-radius: 30px;
+    width: 85%;
+    margin: 0 auto;
+    padding: 30px; 
+    position: relative;
+    z-index: 1;
+}
+
+#c1 .guidebook:before {
+    content: '';
+    display: block;
+    background: var(--entete-chouette);
+    background-size: cover;
+    width: 50%;
+    height: 130px;
+    margin: 30px auto 0 auto;
+}
+
+#c1 .guidebook b {
+  color: var(--blanc-casse);
+  font-weight: bold;
+  font-family: "Playfair Display";
+  font-size: 16px;
+}
+
+#c1 .guidebook a {
+  font-family: "Playfair Display";
+  color: var(--primaire-clair);
+  font-size: 45px;
+}
+
+#c1 .guidebook .forum_desc {
+  color: var(--texte-sur-primaire);
+}
+
+#c1 .guidebook div:nth-of-type(2) div, #c2 .personnages>div>span, #c2 .persoborder>span {
+    font: 25px "Playfair Display";
+    font-weight: bold;
+    background: var(--categorie-bandeau);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+#c2 .personnages>div>span {
+    margin: 10px 0 20px 0;
+    /*display: block; */
+    text-align: center;
+}
+
+#c2 .persoborder>span {
+  margin-bottom: 0;
+}
+
+#c1 .guidebook div:nth-of-type(2) {
+    display: flex;
+    flex-direction: column;
+}
+
+#c1 .guidebook a.rplibre {
+    font: 16px var(--police);
+    background: var(--accent-degrade);
+    color: var(--surface);
+    padding: 2px 7px;
+    border-radius: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+#c1 .guidebook a.lien {
+    font: 16px var(--police);
+    background: var(--primaire-clair);
+    color: var(--primaire-profond);
+    padding: 2px 7px;
+    border-radius: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+#c1 .guidebook span {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+#c1 .guidebook div:nth-of-type(2) b {
+    font-family: var(--police);
+    color: var(--primaire-clair);
+}
+
+#c1 .guidebook .credits, #c2 .credits, #c5 .credits {
+    border: none;
+    background: var(--surface);
+    width: fit-content;
+    height: fit-content;
+    padding: 5px 10px;
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    font-weight: bold;
+    z-index: 1;
+    border-radius: 15px; 
+}
+
+#c1 .forums_flexed {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 40px;
+}
+
+#c2 .forums_flexed, #c5 .forums_flexed {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+}
+
+#c2 .personnages {
+    width: 50%;
+    background: var(--primaire-profond);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#c2 .personnages:after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--personnages-image);
+    background-size: cover;
+    height: 400px;
+    width: 100%;
+    border-radius: 0 0 30px 30px;
+  z-index: 0;
+}
+
+#c2 .personnages>div {
+    z-index: 1;
+}
+
+#c2 .personnages>div:first-of-type {
+    width: 80%;
+}
+
+.predefflex {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+button.tablinks {
+    width: calc(100% / 3);
+    height: 50px;
+    flex-grow: 1;
+}
+
+button.tablinks:first-of-type {
+    border-radius: 30px 0 15px 0;
+    border: 3px solid var(--forum-trait);
+    background: url(https://zupimages.net/up/26/08/nu27.png);
+    background-size: 100% 100%;
+  filter: grayscale(1);
+}
+
+button.tablinks:nth-of-type(2) {
+    border-radius: 0 0 15px 15px;
+    border: 3px solid var(--forum-trait);
+    background: url(https://www.zupimages.net/up/26/08/18ki.png);
+  background-size: 100% 100%;
+  filter: grayscale(1);
+}
+
+button.tablinks:nth-of-type(3) {
+    border-radius: 0 30px 0 15px;
+    border: 3px solid var(--forum-trait);
+    background: url(https://zupimages.net/up/26/08/2u6n.png);
+  background-size: 100% 100%;
+  filter: grayscale(1);
+}
+
+button.tablinks:nth-of-type(4) {
+    border-radius: 0 15px 0 30px;
+    border: 3px solid var(--forum-trait);
+    background: url(https://zupimages.net/up/26/14/l843.png);
+  background-size: 100% 100%;
+  filter: grayscale(1);
+}
+
+button.tablinks:nth-of-type(5) {
+    border-radius: 15px 15px 0 0;
+    border: 3px solid var(--forum-trait);
+    background: url(https://zupimages.net/up/26/14/4gez.png);
+  background-size: 100% 100%;
+  filter: grayscale(1);
+}
+
+button.tablinks:nth-of-type(6) {
+    border-radius: 15px 0 30px 0;
+    border: 3px solid var(--forum-trait);
+    background: url(https://zupimages.net/up/26/14/u5fv.jpg);
+  background-size: 100% 100%;
+  filter: grayscale(1);
+  
+}
+
+.tabcontent {
+    color: white;
+    margin-top: 10px;
+    text-align: center;
+    font-style: italic;
+}
+
+#c2 .persoborder {
+    display: flex;
+    margin: auto;
+    box-sizing: border-box;
+    color: var(--blanc-pur);
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 80%;
+    padding: 20px 10px;
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0);
+   height: 330px;
+    border: 3px solid var(--accent);
+}
+
+#c2 .persoflex {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 260px;
+    overflow: auto;
+}
+
+#c2 .persoflex>div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#c2 .persoflex div div {
+    font-size: 13px;
+}
+
+#c2 .persoflex img {
+    border: 4px solid var(--primaire-clair);
+    border-radius: 5px;
+}
+
+#c2 .persoflex div span {
+    text-transform: uppercase;
+    font-weight: bold;
+    color: var(--entete-mention);
+} 
+
+.persoflex div span grp {
+    color: var(--primaire-clair);
+}
+
+#c2 .forum_desc {
+    width: 60%;
+}
+
+#c3 .forums, #f22 .forums, #f23 .forums, #f25 .forums{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    position: relative;
+}
+
+#c3 .forum, #f22 .forum, #f23 .forum, #f25 .forum {
+    width: 48%;
+    height: 330px;
+}
+
+#c3 .forum:nth-of-type(odd), #f22 .forum:nth-of-type(odd), #f23 .forum:nth-of-type(odd), #f25 .forum:nth-of-type(odd) {
+    margin-bottom: 50px;
+}
+
+#c3 .forum:nth-of-type(even), #f22 .forum:nth-of-type(even), #f23 .forum:nth-of-type(even), #f25 .forum:nth-of-type(even) {
+    margin-top: 50px;
+}
+
+#c3 .forum:last-of-type, f22 .forum:nth-of-type, #f23 .forum:nth-of-type, #f25 .forum:nth-of-type{ 
+    margin-bottom: 0;
+}
+
+#c3 .forum_stats, #f22 .forum_stats, #f23 .forum_stats, #f25 .forum_stats {
+    float: none;
+    margin: 13.5px auto;
+    text-align: center;
+    display: block;
+    color: var(--forum-trait);
+    font-style: italic;
+}
+
+#c3 .forum_stats span, #f22 .forum_stats span, #f23 .forum_stats span, #f25 .forum_stats span    {
+    color: var(--surface);
+    background: var(--accent-degrade);
+    padding: 5px 15px;
+    border-radius: 10px;
+    margin-left: 10px;
+}
+
+#c3 .subf3 .forum_stats:after,
+#c3 .subf5 .forum_stats:after,
+#f22 .forum_stats:after,
+#f23 .forum_stats:after,
+#f25 .forum_stats:after{
+  display: none;
+}
+
+.subf1>div, .subf2>div, .subf3>div, .subf4>div, .subf5>div, .subf6>div, .subf7>div, .subf8>div, .subf9>div, .subf10>div, .subf11>div, .subf12>div, .subf13>div, .subf14>div, .subf15>div, .subf16>div{
+    border-radius: 20px;
+    height: 270px;
+    width: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 7px auto;
+}
+
+.subf1>div {background: var(--subf1);}
+
+.subf2>div {background: var(--subf2);}
+
+.subf3>div {background: var(--subf3);}
+
+.subf4>div {background: var(--subf4);}
+
+.subf5>div {background: var(--subf5);}
+
+.subf6>div {background: var(--subf6);}
+
+.subf7>div {background: var(--subf7);}
+
+.subf8>div {background: var(--subf8);}
+
+.subf9>div {background: var(--subf9);}
+
+.subf10>div {background: var(--subf10);}
+
+.subf11>div {background: var(--subf11);}
+
+.subf12>div {background: var(--subf12);}
+
+.subf13>div {background: var(--subf13);}
+
+.subf14>div {background: var(--subf14);}
+
+.subf15>div {background: var(--subf15);}
+
+.subf16>div {background: var(--subf16);}
+
+#c3 .forum div #subforum, f22 .forum div #subforum, #f23 .forum div #subforum, #f25 .forum div #subforum { 
+    opacity: 0;
+  visibility: hidden;
+    transition: all 0.3s;
+}
+
+/* Le JavaScript pose .showsubf sur #subforum lui-meme.
+
+   SEULES opacity et visibility ont besoin d'une specificite elevee : ce
+   sont les deux que la regle de masquage ci-dessus pose a (2,1,1), et les
+   deux que l'original compensait avec !important. La chaine d'ancetres
+   est reprise de cette regle. */
+#c3 .forum div #subforum.showsubf,
+#f22 .forum div #subforum.showsubf,
+#f23 .forum div #subforum.showsubf,
+#f25 .forum div #subforum.showsubf {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* LE RESTE RESTE A FAIBLE SPECIFICITE, et ce n'est pas un oubli.
+
+   Dans l'original, .showsubf pesait (0,1,0). Son display et son width
+   perdaient donc contre #c3 #subforum (2,0,1), qui pose flex + 100%. Mais
+   sur les pages de forum -- #f22, #f23, #f25 -- aucune regle ne les
+   concurrence : block + 80% s'y appliquait.
+
+   Le comportement d'origine differe donc selon la page. En donnant a tout
+   le bloc la specificite ci-dessus, j'imposais block + 80% partout : sur
+   l'accueil, les liens perdaient leur colonne flex et son gap, et se
+   retrecissaient a 80%. L'auteure l'a vu sur une capture avant/apres. */
+.showsubf {
+  width: 80%;
+  color: transparent;
+  line-height: 0;
+  display: block;
+}
+
+.chronoline {
+    width: 5px;
+    justify-self: center;
+    --t: 2px;
+    --g: 0px;
+    --s: 42px;
+    background: conic-gradient(at var(--t), #0000 75%, var(--frise-trait) 0) var(--g) / calc(var(--g) + var(--t)) var(--s);
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    height: 80%;
+    z-index: 1;
+}
+
+.chronoline[data-forums="4"] {
+  height: 60%;
+}
+
+.chronoline div {
+    content: '';
+    width: 127px;
+    height: 125px;
+  -webkit-mask-image: var(--forme-etoile);
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--forme-etoile);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background-color: var(--puce-etoile-alt);
+    position: absolute;
+    left: -58px;
+}
+
+.chronoline div:first-of-type {
+  background-color: var(--puce-etoile);
+}
+
+.chronoline div:nth-of-type(2) {
+  /*top: 25%;*/
+  top: 400px;
+}
+
+.chronoline div:nth-of-type(3) {
+  /*top: 50%;*/
+  top: 810px;
+}
+
+.chronoline div:nth-of-type(4) {
+  /*top: 75%;*/
+  top: 1215px;
+}
+
+.chronoline div:last-child {
+  top: 100%;
+}
+
+#c5 .cat5 {
+    width: 50%;
+    background: var(--primaire-profond);
+    position: relative;
+}
+
+#c5 .cat5:after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--annexes-image);
+    background-size: cover;
+    height: 388px;
+    width: 100%;
+    border-radius: 0 0 30px 30px;
+  z-index: 0;
+}
+
+/* titre d'un forum */
+a.forumtitle {
+    text-align: center;
+    display: block;
+    font: 25px "Playfair Display";
+    font-weight: bold;
+    background: var(--accent-degrade);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 5px;
+}
+
+.forum_content {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+    flex-direction: column;
+}
+
+/*image statut du forum */
+.forum_new .forum-img {
+    width: 125px;
+    height: 211px;
+    position: absolute;
+    top: 0;
+    left: -23px;
+    z-index: 1;
+    background: var(--forum-image);
+    background-size: 100%;
+}
+
+/*description du forum*/
+.forum_desc {
+  flex: 1;
+  overflow: auto;
+  align-self: center;
+  margin-bottom: 15px;
+}
+
+#c2 .forum_desc:first-of-type {
+    width: 60%;
+}
+
+#c3 .forum_desc, #f22 .forum_desc, #f23 .forum_desc, #f25 .forum_desc   { 
+    max-height: 115px;
+    overflow: auto;
+}
+
+.forum_content .forum_desc {
+    flex: 1;
+    overflow: auto;
+    align-self: center;
+    width: 85%;
+    text-align: justify;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    gap: 7px;
+}
+
+.forum_desc a {
+    background: var(--primaire);
+    padding: 2px 10px;
+    border-radius: 10px;
+  color: var(--blanc-pur);
+}
+
+/*conteneur avatar du dernier posteur*/
+.forum_avatar {
+  width: 60px;
+  height: 60px;
+}
+
+.forum_avatar img {
+    background: var(--surface);
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+}
+
+/* dernier message*/
+.forum_lastpost {
+    width: 180px;
+    text-align: center;
+}
+
+.forum_lastpost_flex {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    /*border: 3px solid var(--forum-trait);
+    border-radius: 15px;*/
+    padding: 10px 0;
+    width: 85%;
+  position: relative;
+}
+
+.forum_lastpost_flex a:not(.lastpost_link) {
+  position: relative;
+  z-index: 20;
+}
+.forum_lastpost_flex a.lastpost_link::before{
+  content: '';
+  position: absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+    border: 3px solid var(--forum-trait);
+    border-radius: 15px;
+}
+
+a.lastpost_link {
+    color: var(--forum-trait);
+    font-style: italic;
+}
+
+.forum_details {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    color: var(--forum-trait);
+    font-style: italic;
+}
+
+/* liens des sous forums */
+#c3 #subforum {
+  font-size: 0;
+  /*permet de retirer la virgule*/
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    backdrop-filter: blur(30px);
+    height: 100%;
+    justify-content: center;
+    border-radius: inherit;
+}
+
+#subforum a {
+    font-size: var(--taille-petite);
+  line-height: 17px;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 5px;
+    text-align: center;
+    width: 90%;
+    margin: 0 auto 10px auto;
+  display:block;
+}
+
+#c2 #subforum, #c5 #subforum {
+  display: none;
+}
+
+.forum_stats {
+  font-weight: 600;
+  float: right;
+  font-size: var(--taille-petite);
+}
+
+.category#f8 .forums,
+.category#f2 .forums,
+.category#f6 .forums,
+.category#f18 .forums {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+
+.category#f8 .forum::before,
+.category#f2 .forum::before,
+.category#f6 .forum::before,
+.category#f18 .forum::before {
+  content: '';
+  background: var(--nuage);
+  height: 171px;
+  width: 113px;
+  position: absolute;
+  background-size: cover;
+  transform: rotate(-90deg);
+  right: 29px;
+  top: -30px;
+  border-radius: 0 0 30px 0;
+}
+
+.category#f8 .forum::after,
+.category#f2 .forum::after,
+.category#f6 .forum::after,
+.category#f18 .forum::after{
+  content: '';
+  background: var(--nuage);
+  height: 171px;
+  width: 113px;
+  position: absolute;
+  background-size: cover;
+  right: 0;
+  bottom: 0;
+  border-radius: 0 0 30px 0;
+}
+
+.category#f8 .forumtitle::after,
+.category#f2 .forumtitle::after,
+.category#f6 .forumtitle::after,
+.category#f18 .forumtitle::after{
+  content: '';
+  background: var(--nuage);
+  height: 171px;
+  width: 113px;
+  position: absolute;
+  background-size: cover;
+  transform: rotate(180deg);
+  left: 0;
+  top: 0;
+  border-radius: 0 0 30px 0;
+}
+
+[data-color-scheme="saison"] .subf1>div {
+  filter: brightness(1.03) contrast(1.11) grayscale(64%) hue-rotate(-30deg) saturate(3) sepia(66%);
+}
+
+[data-color-scheme="saison"] .chronoline div:first-of-type {
+  filter: contrast(2) hue-rotate(-56deg) saturate(2.1);
+}

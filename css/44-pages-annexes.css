@@ -1,0 +1,423 @@
+/* Sur cette page css se trouve les pages de :
+- LOGIN ,
+- EDITION DE PROFIL,
+- RECHERCHE (pop-up en barnav, avancée, par message et par sujets)
+- CONFIRMATION (« Etes-vous sur ? » : supprimer un message, un sujet, quitter un groupe...)
+
+
+/*----------------LOGIN-----------------*/
+
+
+
+#main-content.LOGIN {
+    margin: 40px 0 0 0;
+    border: double 30px transparent;
+    border-radius: 50px;
+    background-image: linear-gradient(var(--surface), var(--surface)), var(--entete-fond);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-clip: content-box, border-box;
+    background-origin: border-box;
+}
+#main-content.LOGIN form ~.panel,
+#main-content.LOGIN .h3 {
+  display: none;
+}
+#main-content.LOGIN input[type="password"],
+#main-content.LOGIN input[type="text"] {
+  border: 2px solid var(--primaire);
+  padding: 8px 10px;
+  border-radius: 30px;
+  margin:0;
+}
+#main-content.LOGIN dt {
+  display: flex;
+  align-items:center;
+  justify-content: center;
+}
+
+#main-content.LOGIN dl:first-child {
+  margin-top: 30px;
+}
+
+#main-content.LOGIN dl {
+  margin-top: 10px;
+}
+
+
+#main-content.LOGIN .show_hide_pwd {
+  position: absolute;
+  top: 12px;
+  margin-left: 12px;
+}
+#main-content.LOGIN .password-container {
+  position: relative;
+}
+
+#main-content.LOGIN input[type="submit"] {
+  margin-top: -25px;
+  
+}
+
+
+
+
+/*------------------------------------ EDITION DE PROFIL ---------------------------------- ***/
+
+/* Cadre exterieur de la page (inscription et edition de profil partagent
+   ce meme gabarit) : contrairement a la page de confirmation, rien ne le
+   surmonte avec son propre fond -- les 4 coins sont donc arrondis. */
+#edition_profil > .panel.row3 {
+  background: var(--surface);
+  border-radius: 30px;
+}
+
+/* Onglets dans la modification de profil */
+#tabs {
+    margin-top: 30px;
+}
+
+#tabs ul{
+  display: flex; /* Aligne en ligne proprement */
+    flex-wrap: wrap;
+    justify-content: center; /* Centre les liens */
+    background: var(--primaire-fonce);
+    padding: 20px;
+    margin: 10px 0;
+    list-style: none;
+  border-radius: 30px 30px 0px 0px;
+}
+
+#tabs ul li {
+    margin-right: 8px;
+    padding: 5px 0 2px 0;
+    text-align: center;
+    font-family: Bebas Neue;
+    font-size: 18px;
+    line-height: 18px;
+    letter-spacing: -0.5px;
+    color: var(--texte);
+}
+
+#tabs li a{
+ font-weight: 100;
+  color: var(--blanc-casse);
+  border: none;
+}
+
+#tabs li.activetab {
+  color: var(--texte-sourd);
+}
+
+/* Suppression de l'onglet "amis et ignorés" */
+div#tabs li:nth-child(5) {
+  display: none;
+}
+
+
+/*------------------------------------*/
+
+/*Grand titre dans l'édition de profil + panel*/
+h1.page-title {
+font-weight: 700;
+    font-family: "Playfair Display";
+    font-size: 40px;
+    color: var(--blanc-casse);
+    text-shadow: 0px 0px 7px var(--noir-pur);
+    margin-top: 50px;
+    padding: 30px;
+    text-align: center;
+   background-image: linear-gradient(90deg,var(--accent), var(--accent-clair));
+  border-radius: 30px 30px 0px 0px;
+  /* display:flex + align-items:center centre le texte sur sa propre
+     hauteur (mesuree), plutot que sur la boite de ligne du navigateur --
+     plus fiable qu'un line-height fixe, et ca ne coupe plus un titre trop
+     long qui passerait sur deux lignes. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+}
+
+#cp-main .panel{
+  background: var(--surface);
+  padding : 30px;
+  border-radius: 0px 0px 30px 30px;
+  margin-top: -30px;
+  
+}
+
+/* Depuis que le cadre exterieur (.panel.row3) a lui-meme un fond et des
+   coins arrondis, ce -25px (pense pour un cadre plat, sans fond propre)
+   faisait ressortir le titre hors du cadre, coins carres en avant. On le
+   redescend plutot, avec de la marge sous le bandeau de l'entete. */
+#cp-main h1.page-title:first-of-type {
+  margin-top: 60px;
+  border-radius: 30px 30px 0px 0px;
+}
+
+/* Boutons Enregistrer/Réinitialiser : plus d'air au-dessus, comme le
+   reste du bloc titre depuis le fond ajoute au cadre exterieur. */
+#edition_profil fieldset.submit-buttons {
+  margin-top: 60px;
+}
+
+  #ucp .panel label{
+ color: var(--accent);
+  
+}
+
+/*--------------- modif onglets tag--------------*/
+form[name="tag_list"] .panel{
+margin-top: -70px;
+}
+
+form[name="tag_list"] .right-box{
+margin-top: 30px;
+}
+
+/*------------------------------------------*/
+
+.profil_preferences dl,
+.profil_editavatar dl {
+  grid-template-columns: 40% auto;
+}
+
+.profil_preferences .italic {
+  font-size: var(--taille-petite);
+}
+
+
+/*------------------------------------------*/
+/* EDITER SIGNATURE ---*/
+#parent_editor_simple>#smiley-box {
+  float: left;
+  /* float: right; -- pour smileys à droite */
+}
+
+#parent_editor_simple #message-box {
+  margin-left: 240px;
+  /* margin-right: XXXpx -- pour smileys à droite */
+}
+
+#parent_editor_simple #message-box>br {
+  display: none;
+}
+
+#parent_editor_simple #message-box>#textarea_content {
+  width: 100% !important;
+}
+
+.panel.row2.sig {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/*-------------------------------encadré de texte/champs------------------*/
+input[type="text"],
+.inputbox {
+    padding: 5px;
+    border-bottom: 1px solid var(--primaire);
+    color: var(--texte);
+    
+}
+
+input[type="text"]:hover,
+.inputbox:hover,
+input[type="text"]:focus,
+.inputbox:focus {
+    border-bottom: 1px solid var(--accent);
+}
+
+:focus-visible {
+    border-radius: 0;
+    outline: 1px solid var(--primaire-pale);
+}
+
+input + select,
+input + button,
+input[type="text"],
+input,
+select {
+    margin-left: 15px;
+}
+
+select {
+    padding: 5px;
+    /* Citait var(--periwinke-crayola) : faute de frappe pour
+       --periwinkle-crayola (aujourd'hui --primaire). La substitution etant
+       invalide, cette bordure prend la couleur du texte depuis toujours.
+       Pour retablir l'intention : border-color: var(--primaire); */
+    border-color: currentColor;
+    color: var(--texte);
+  border-radius: 20px;
+  background: var(--surface);
+}
+  
+/*-------------------------------boutons------------------*/
+  
+  input[type="submit"],
+.button,
+.button1,
+.button2 {
+    padding: 8px 15px 5px 15px;
+    border-radius: 0;
+    text-align: center;
+    font-family: Bebas Neue;
+    font-size: 18px;
+    line-height: 18px;
+  font-weight: 100;
+    color: var(--blanc-casse);
+    background: var(--primaire);
+  border-radius: 20px;
+}
+
+input[type="submit"]:hover,
+.button:hover,
+.button1:hover,
+.button2:hover {
+    background-image: linear-gradient(90deg,var(--accent), var(--accent-clair));
+}
+
+fieldset.submit-buttons {
+  margin-top: 30px;
+  
+}
+
+.overview button[type="submit"]{
+border-radius: 17px;
+background: var(--primaire);
+}
+
+/*------------------------------------------PAGE RECHERCHE-----------------------------------------*/
+/*-------------------------------------------------------------------------------------------------*/
+
+/*pop up*/
+.label-group label span,{
+ color: var(--accent); 
+  }  
+
+/*----------------------------------------*/
+/*recherche avancée*/
+
+form[name="searchform"] .panel:first-of-type{
+  margin-top:-25px;
+  border-radius: 0px 0px 30px 30px;
+}
+
+form[name="searchform"] .panel,
+form[name="searchform"] .panel.row2,
+form[name="searchform"] .panel.row3{
+  border-radius: 30px;
+    background-color: var(--surface);
+  padding: 30px;
+  color: var(--texte);
+  
+}
+
+
+form[name="searchform"] .panel label{
+  color: var(--texte);
+  
+}
+/*RECGERCHE PAR SUJET ----*/
+
+#search_topics .sub-header-info{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#search_topics .sub-header-info h1.page-title{
+ width: 100%;
+}
+
+
+#search_topics .sub-header-path{
+  background: none;
+  border-radius: none;
+  float: none;
+  margin: 0 auto;
+
+}
+
+
+/* RECHERCHE DE MESSAGE -----*/
+
+
+
+/* Conteneur d'un message*/
+.post_search {
+  display: grid;
+  grid-template-columns: 200px auto;
+  border-radius: 5px;
+  margin: 10px 0;
+  background: var(--surface);
+}
+
+
+.search.post.row1 .postbody {
+  background : var(--surface);
+  padding: 30px 130px;
+  border-radius :30px;
+  width: 100%;
+  margin-top: 30px;
+  
+}
+
+.search.post.row1 .postprofile {
+
+    border: double 30px transparent;
+    border-radius: 30px;
+    text-align: justify;
+    background-image: linear-gradient(var(--surface), var(--surface)), var(--entete-fond);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-clip: content-box, border-box;
+    background-origin: border-box;
+  
+}
+
+.search.post.row1 .postprofile .author,
+.search.post.row1 .postprofile dd{
+  padding-left: 30px;
+  padding-top: 30px;
+}
+ 
+  .post_search>div {
+  padding: 10px;
+}
+
+/* Colonne d'information du message */
+.postsearch_infos {
+  border-right: var(--bordure);
+  font-size: var(--taille-petite);
+}
+
+/* RECHERCHE DE SUJET -----*/
+/* Même CSS que la liste des sujets dans un forum */
+
+/*------------------------------------ CONFIRMATION ---------------------------------- ***/
+
+/* Pages "Etes-vous sur ?" (supprimer un message, un sujet, quitter un
+   groupe...) : Forumactif les sert avec son gabarit d'origine, jamais
+   personnalise ni copie dans src/tpl -- pas de classe de page pour les
+   viser. On repere donc leur forme : un formulaire qui ne contient
+   qu'une question suivie du bloc de boutons, rien d'autre entre les
+   deux. */
+#main-content .panel:has(> .inner > form > p + fieldset.submit-buttons) {
+  background: var(--surface);
+  border-radius: 0 0 30px 30px;
+}
+
+#main-content .panel:has(> .inner > form > p + fieldset.submit-buttons) form {
+  padding: 30px;
+}
+
+[data-color-scheme="saison"] #main-content.LOGIN {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}
+
+[data-color-scheme="saison"] .search.post.row1 .postprofile {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}

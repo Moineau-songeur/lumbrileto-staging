@@ -1,0 +1,426 @@
+/* ---------------------------------------------HEADER---------------------------------------*/
+#page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.header_credits {
+    width: fit-content;
+    padding: 5px 30px;
+    background: var(--surface);
+    border-radius: 15px;
+}
+
+#header {
+background-image: var(--entete-titre);
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: block;
+    width: 422px;
+    height: 714px;
+    z-index: 2;
+  filter: contrast(1.04);
+}
+
+.header {
+    position: relative;
+    width: var(--largeur-forum);
+    border-radius: 30px;
+    /* 160px venait de deux barres empilees (navbar 65px + topbar 50px, 25px
+       d'air entre chaque) : la barre de nav ne fait plus que 65px depuis que
+       .topbar y est integree, d'ou ce 90px = 65px + les memes 25px d'air. */
+    margin: 90px auto 0 auto;
+    padding: 30px;
+}
+
+/* Le fond vit dans une pseudo-couche a part, derriere .header_wrap : un
+   filtre CSS pose sur --entete-fond (via l'outil de palette) ne doit teinter
+   QUE cette texture d'arriere-plan, jamais le texte ni les illustrations qui
+   vivent a l'interieur de .header. Avant ce decoupage, le filtre etait pose
+   directement sur .header -- qui contient tout ce contenu -- et le teintait
+   en entier. Bug vu le 2026-09-24. */
+.header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--entete-fond);
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 30px;
+}
+
+.header_wrap {
+    display: flex;
+    gap: 30px;
+    margin: 0 auto;
+    padding: 0 40px 50px 40px;
+    background: var(--surface);
+    border-radius: 30px;
+    align-items: center;
+    justify-content: space-between;
+  position: relative;
+}
+
+/* Deux pseudo-elements (avant/apres) plutot qu'un seul : chaque groupe de
+   calques a ainsi sa propre duree et sa propre courbe de transition --
+   un seul pseudo-element ne peut porter qu'une seule vitesse, meme avec
+   plusieurs images de fond empilees dedans. */
+.header_wrap:before {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* nuage-haut-milieu d'abord (dessus), maisons en dernier (dessous). */
+    background-image: var(--entete-ornement-nuage-haut-milieu), var(--entete-ornement-nuage-bas-gauche),
+                       var(--entete-ornement-maisons);
+    background-repeat: no-repeat;
+    /* Le trait des nuages colle pile au bord inferieur du dessin : ancre en
+       haut (pile sur le bord d'.header_wrap) avec un peu plus de hauteur
+       que la boite, ce surplus -- jamais visible, une boite ne peint son
+       fond que dans ses propres limites -- rejette ce trait sous le bord
+       bas au lieu de le laisser au ras, visible comme un lisere. */
+    background-size: auto calc(100% + 4px);
+    /* nuage-bas-gauche part decale de 60px vers la droite : c'est son
+       ancienne position de survol, desormais sa position de repos.
+       nuage-haut-milieu reste centre (pas de decalage) au repos -- voir
+       :hover:before pour son decalage au survol. */
+    background-position:
+        top,
+        calc(50% + 60px) top,
+        top;
+    /* Plus lente que :after, et etiree en fin de course (cubic-bezier) :
+       les deux groupes n'arrivent jamais ensemble au survol. */
+    transition: background-position .65s cubic-bezier(.22, .61, .36, 1);
+    top: 0;
+    left: 0;
+    /* Entre #header (z-index:2, reste devant) et .header_txt
+       (z-index:0, passe derriere) : les nuages se glissent entre
+       les deux. */
+    z-index: 1;
+    border-radius: 30px;
+}
+
+.header_wrap:hover:before {
+    /* nuage-haut-milieu : decale de 46px vers la gauche pour que la pointe
+       du dessin s'aligne sur le bord droit de la carte (#header) --
+       mesure sur le rendu reel (calque isole, sans recouvrement avec les
+       autres), pas calcule depuis les dimensions. */
+    background-position:
+        calc(50% - 46px) top,
+        top,
+        top;
+}
+
+.header_wrap:after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* nuage-droit d'abord (dessus), nuage-haut-gauche ensuite -- :after se
+       peint apres :before, donc ce groupe reste au-dessus de l'autre. */
+    background-image: var(--entete-ornement-nuage-droit), var(--entete-ornement-nuage-haut-gauche);
+    background-repeat: no-repeat;
+    background-size: auto calc(100% + 4px);
+    /* nuage-droit part decale de 18.5px vers la gauche (l'exces de largeur
+       qu'impose cette hauteur a ce dessin) : son bord droit colle ainsi au
+       bord droit du bloc. */
+    background-position:
+        calc(50% - 18.5px) top,
+        top;
+    transition: background-position .4s ease;
+    top: 0;
+    left: 0;
+    /* Entre #header (z-index:2, reste devant) et .header_txt
+       (z-index:0, passe derriere) : les nuages se glissent entre
+       les deux. */
+    z-index: 1;
+    border-radius: 30px;
+}
+
+.header_wrap:hover:after {
+    background-position:
+        calc(50% + 21.5px) top,
+        top;
+}
+
+.header_txt {
+    margin-right: 35px;
+    color: var(--texte);
+    width: 41%;
+    text-align: justify;
+  z-index: 0;
+}
+
+/* Retrait de première ligne proche de la largeur de la lettrine (75px),
+   pour que les paragraphes semblent s'aligner sur elle -- et saut de
+   ligne entre chaque (marge basse) en plus du retrait, les deux
+   demandés ensemble plutôt que l'un à la place de l'autre. Le tout
+   premier paragraphe (celui à côté de la lettrine) reste sans retrait
+   -- c'est elle qui marque déjà le début du texte. */
+.header_txt > p {
+    margin: 0 0 1em;
+    text-indent: 55px;
+}
+
+.header_lett {
+    display: flex;
+}
+
+.header_lett p {
+    margin: 0px 5px 1em;
+}
+
+.lettrine {
+    width: 75px;
+    height: 60px;
+    background-image: var(--entete-lettrine);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.header_txt i {
+    font-family: 'Playfair Display';
+    font-weight: 700;
+    font-size: var(--taille-moyenne);
+    color: var(--accueil-lien);
+}
+
+/* Petit cartouche encadré, comme une étiquette posée sous le texte.
+   Pas de max-width : les <br/> du balisage visent des lignes precises,
+   les retrecir les aurait fait retomber au mauvais endroit. */
+.header_bot {
+    font-style: italic;
+    margin-top: 20px;
+    padding: 12px 14px;
+    border: 2px solid var(--entete-mention);
+    border-radius: 30px;
+    text-align: center;
+  color: var(--entete-mention);
+  font-weight: bold;
+}
+
+/*-------------------------------------------- Haut/bas --------------------------------------------*/
+.sidebar_bottom>a {
+  padding: 5px 8px;
+  background: var(--surface);
+  border-radius: 5px;
+  text-align: center;
+}
+
+.up, .down {
+  font-family: Playfair Display;
+    font-size: 25px;
+    border-radius: 100px;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--barre-trait);
+    color: var(--barre-trait);
+    padding-bottom: 3px;
+}
+
+.up {
+    transform: rotate(180deg);
+}
+
+/*-------------------------------------------- BOUTON CHANGEMENT DE THEME CLAIR/SOMBRE/SAISONNIER --------------------------------------------*/
+/* Pilule a trois cercles (un par theme). Fond et couleur des icones passent
+   par --surface/--texte-doux/--accent : ces jetons s'inversent deja tout
+   seuls entre clair et sombre, donc le bouton "suit" le theme actif sans
+   regle supplementaire -- meme mecanisme que le reste du site. */
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+.theme-switch__option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  /* Transparent plutot que "none" : la bordure du survol (ci-dessous) ne
+     fait alors qu'apparaitre, sans agrandir le cercle d'1px. */
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: background-color 128ms var(--transition), color 128ms var(--transition), border-color 128ms var(--transition);
+}
+
+.theme-switch__option svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Survol des cercles non choisis : pas de fond, juste le contour et
+   l'icone qui prennent la teinte d'accent claire (brun en clair, or en
+   sombre) -- :not([aria-pressed]) pour ne jamais toucher au cercle actif,
+   qui garde son propre fond plein. */
+.theme-switch__option:not([aria-pressed="true"]):hover {
+  background: transparent;
+  border-color: var(--accent-clair);
+  color: var(--accent-clair);
+}
+
+/* Cercle actif : rempli de la couleur d'accent (brun en clair, or en
+   sombre), icone en --surface pour rester lisible dessus -- le pictogramme
+   du theme choisi ressort, les deux autres restent discrets. */
+.theme-switch__option[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/*-------------------------------------------- NAVBAR--------------------------------------------*/
+
+/* Conteneur de la barre de nav */
+.navbar {
+  padding: 10px;
+  position: fixed;
+    font-size: 0;
+    right: 0;
+    left: 0;
+  top: 0;
+  z-index: 99;
+  
+    height: 65px;
+    /* la colonne du forum + les 10px de padding de chaque cote */
+    width: calc(var(--largeur-forum) + 20px);
+    margin: 0 auto;
+  font-family: var(--police-titre);
+
+  display: flex;
+  /* permet de mettre les liens sur une ligne */
+  align-items: center;
+  /*centre verticalement*/
+  justify-content: center;
+  /*centre horizontalement*/
+}
+
+.nav_nav ul {
+  display: flex;
+  /* permet de mettre les liens sur une ligne */
+  align-items: center;
+  justify-content: space-around;
+  /*centre horizontalement*/
+  /* Colle le menu a 30px du bord droit de .nav_nav (voir son padding-right) :
+     absorbe tout l'espace laisse par les groupes de gauche (fleches+theme,
+     notifications), qui restent serres entre eux par le gap de .nav_nav. */
+  margin-left: auto;
+}
+
+/* Le lien vers l'index du forum (« Accueil », href="/forum") etait masque
+   ici par `.nav_nav ul>a`. Ce selecteur vise un <a> enfant DIRECT du <ul> :
+   Forumactif emet ce premier lien hors de tout <li>, c'est ce qui le rendait
+   ciblable a lui seul. Il est reaffiche, l'accueil du forum n'etant plus
+   joignable autrement depuis que la page d'accueil est le portail. */
+/* Suppression des liens peu utilisés*/
+.navbar a[href^="/faq"],
+/*faq*/
+.navbar a[href^="/calendar"],
+/*calendrier*/
+.navbar a[href^="/groups"],
+/*groupes*/
+.navbar a[href^="/images"]
+/*Dernières images*/
+  {
+  display: none;
+}
+
+.navbar a {
+  font-size: 14px;
+  color: var(--blanc-pur);
+}
+
+/* liens de navigation */
+a.mainmenu {
+  padding: 5px;
+}
+
+/* Lien navigation au survol*/
+a.mainmenu:hover {
+    font-style: italic;
+}
+
+/* Image des liens */
+a.mainmenu img {
+  display: none;
+}
+
+.nav_switcheroo {
+  /* Reduit de 30px (pris sur la droite, cote svg1/svg2) pour aligner ces
+     deux traits de transition sur le sommet de l'etoile de la banniere,
+     largeur totale de .navbar inchangee : les 30px passent a .nav_nav. */
+  width: 270px;
+  height: inherit;
+  background-color: var(--primaire-fonce);
+  border-radius: 0 0 0 30px;
+}
+
+.nav_nav {
+  display: flex;
+  align-items: center;
+  /* Les groupes (fleches+theme, notifications) se serrent a gauche ; le
+     margin-left:auto du <ul> (menu du forum) absorbe le reste et le colle
+     a 30px du bord droit, mesures par ce padding. */
+  justify-content: flex-start;
+  gap: 30px;
+  padding-right: 30px;
+  height: inherit;
+  /* +30px, en miroir des -30px de .nav_switcheroo : garde .navbar a la
+     meme largeur totale, et le coin arrondi ci-dessous colle toujours au
+     bord droit de la barre. */
+  width: 780px;
+  background: var(--accent-degrade);
+  border-radius: 0 0 30px 0;
+}
+
+.navbar svg {
+  height: 65px;
+}
+
+.navbar #svg2 {
+  margin-left: -24px;
+  margin-right: -24px;
+  z-index: 999;
+}
+
+.navbar #svg1 {
+  z-index: 999;
+}
+
+/* Plus un bandeau independant : desormais un simple groupe dans .nav_nav,
+   a gauche des notifications -- sans fond propre, il se fond dans le
+   degrade de .nav_nav. */
+.topbar {
+  margin-left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-color-scheme="saison"] .lettrine {
+  filter: brightness(1.04) contrast(1.38) hue-rotate(-50deg) saturate(1.21);
+}
+
+[data-color-scheme="saison"] .header_wrap:before,
+[data-color-scheme="saison"] .header_wrap:after {
+  filter: brightness(0.8) contrast(1.15) grayscale(22%) hue-rotate(21deg) saturate(1.11);
+}
+
+[data-color-scheme="saison"] .header::before {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}

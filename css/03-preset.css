@@ -1,0 +1,253 @@
+#picture_legend {
+    border-radius: 0;
+    font-family: Bebas Neue;
+    font-size: 18px;
+    background: transparent;
+}
+
+.postprofile-avatar img {
+    width: 160px;
+    height: 256px;
+    border: 5px solid var(--texte);
+    border-radius: 0;
+}
+
+.pmlist a.topictitle {
+    margin-left: 5px;
+    font-family: Playfair Display;
+    font-size: 18px;
+    font-weight: bold;
+}
+/* permission du forum*/
+.block {
+  margin-top: 30px;
+    border: none;
+    border-radius: 30px;
+    color: var(--texte);
+    background: var(--surface);
+    box-shadow: none;
+  padding: 30px;
+}
+
+.block.FOinfo>.h3:first-child {
+  margin-top:0;
+}
+.block.FOinfo .h3 {
+  font-family: Playfair display;
+  text-transform: none;
+  
+}
+
+/* Tous les titres h2 suivent desormais la meme police "titre" du site
+   (Playfair Display), pour s'accorder avec la maquette de refonte du
+   design. Les regles plus specifiques ci-dessous (categories, chatbox,
+   post-content) affinent chacune son propre poids et sa taille. */
+h2 {
+    font-family: var(--police-titre);
+    font-weight: 900;
+    text-shadow: 3px 0px 1px var(--blanc-pur);
+}
+
+[data-color-scheme="dark"] h2 {text-shadow: 1px -2px 4px rgb(149 165 183 / 53%);}
+
+.h3,
+h3 {
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    font-family: var(--police-titre);
+    font-size: 18px !important;
+    font-style: normal;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: var(--texte);
+}
+
+/* h1.page-title etait defini ici ET dans 44-pages-annexes.css, qui
+   redefinit les huit memes proprietes et arrive apres : cette regle
+   n'avait aucun effet. Supprimee ; la seule definition vit desormais
+   dans 44-pages-annexes.css. */
+
+#cp-main h1 {
+    padding: 30px;
+    color: var(--blanc-pur);
+}
+
+
+
+.button-round {
+    background: var(--accent);
+}
+
+.button-round:hover {
+    background: var(--primaire);
+}
+
+
+.panel {
+    margin: auto auto 24px;
+    border: none;
+    border-radius: 0;
+    color: var(--texte);
+    background-color: var(--primaire-degrade);
+    box-shadow: none;
+}
+
+
+.content h1,
+.panel h1 {
+    border: none;
+}
+
+
+/* dl.icon etait defini ici ET dans 41-messagerie.css. Le de
+   background-position faisait gagner cette regle malgre l'ordre, tandis
+   que background-size etait remporte par l'autre. Les deux valeurs
+   gagnantes sont maintenant reunies dans 41-messagerie.css. */
+
+li.row {
+    border-top: 3px solid rgba(255,255,255,0.1);
+}
+
+fieldset dl dt span {
+    color: var(--texte);
+}
+
+.postbody {
+    margin: 0 auto;
+}
+
+.post .postbody {
+    margin-right: 215px;
+}
+
+/* Pagination (bas de page, partout sur le forum) : uniquement des ronds
+   numerotes, comme sur la maquette. Le lien "Page X sur Y" en tete, le
+   point qui le suit et la fleche "page suivante" font partie du bloc que
+   Forumactif genere lui-meme pour {PAGINATION} (aucun gabarit a nous ne
+   les entoure) -- on les fait disparaitre en CSS plutot qu'en template.
+   Le "Page X sur Y" et son point ne tiennent a aucune balise a nous :
+   ramener la police du bloc a 0 puis la remettre sur les seuls elements
+   gardes les fait disparaitre avec le reste. */
+.pagination {
+    font-size: 0;
+}
+
+.pagination > a:first-child,
+.pagination .page-sep {
+    display: none;
+}
+
+.pagination span strong,
+.pagination span a:link,
+.pagination span a:visited,
+.pagination span a:active {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0 2px;
+    border-radius: 50%;
+    font-family: Playfair display;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: bold;
+    color: var(--surface);
+    background: var(--accent);
+    text-decoration: none;
+    /* Playfair Display n'a pas de descendante sur les chiffres : centrer
+       sur la boite de ligne du navigateur les pose trop haut. Decalage
+       mesure a l'oeil, verifie via une ligne de repere. */
+    transform: translateY(5px);
+}
+
+/* La page active et le survol des autres pages reprennent la meme
+   teinte, plus claire que le fond des ronds. */
+.pagination span strong,
+.pagination span a:hover {
+    background: var(--accent-clair);
+}
+
+/* Doit venir apres la regle ci-dessus : meme specificite qu'elle, donc
+   c'est l'ordre qui tranche -- sans quoi la fleche "page suivante"
+   redeviendrait visible, habillee en rond comme les numeros. */
+.pagination span a.pag-img {
+    display: none;
+}
+
+.panel.row3 {
+    padding: 15px 0;
+}
+
+table.table1 tbody td {
+    color: var(--texte);
+}
+
+table.table1 tbody tr:hover,
+table.table1 tbody tr.hover {
+    background: none;
+}
+
+.post.row2,
+.post.row1 {
+    color: var(--texte);
+    
+}
+
+.post.row2 .content,
+.post.row1 .content {
+    color: var(--texte);
+}
+
+.post {
+    border-radius: 0;
+}
+
+.profile-icons li {
+    background: var(--blanc-casse);
+}
+
+.profile-icons a:hover,
+.profile-icons a.selected,
+.profile-icons span:hover,
+.profile-icons span.selected {
+    background: var(--accent) !important;
+}
+
+table.table1 thead {
+    color: var(--texte);
+  
+}
+
+table.table1 .i_icon_pm {
+    position: absolute;
+    height: 80px;
+    margin: -40px 0 0 50px;
+    -webkit-transform: rotate(90deg);
+    transform: rotate(90deg);
+}
+
+.forumbg {
+    background: none;
+}
+
+ul.topiclist.bg_none {
+    /* Citait var(--semi-transparent), qui n'a jamais existe -- la variable
+       definie s'appelle --semitransparent1 (aujourd'hui --surface-voile).
+       Une substitution invalide fait retomber la propriete sur sa valeur
+       initiale : ce fond est donc transparent depuis toujours. On l'ecrit
+       tel quel pour ne rien changer. Pour retablir l'intention d'origine :
+       background: var(--surface-voile); */    background: transparent;
+}
+
+ul.topiclist {
+    color: var(--texte);
+}
+
+dl.details dt {
+    color: var(--texte);
+}
+
+.active .ntf_button-text, a.notiffi_see_all, #search_menu span, #search_menu a {
+  color: var(--accent-clair);
+}

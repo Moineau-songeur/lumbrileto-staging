@@ -1,0 +1,289 @@
+/* Notiffi CSS */
+
+#notiffi_panel * {
+  font-size: 14px;
+}
+
+#notiffi_panel * a {
+  color: var(--accent);
+}
+
+/* Conteneur des notifications */
+#notiffi_panel .all_notifications {
+  margin-bottom: 10px;
+  background: var(--primaire-fonce);
+  overflow: auto;
+  max-height: 500px;
+  overflow: auto;
+    padding: 10px;
+  border-radius: 10px;
+ scrollbar-width: thin;
+}
+
+#rtags {
+  display: none;
+}
+
+#notiffi_panel .notification.unread {
+  background: var(--surface);
+}
+
+/* Cache la toolbar défaut */
+#fa_toolbar {
+  display: none
+}
+
+/* Bouton de notification */
+#notiffi_button {
+  cursor: pointer;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  z-index: 99;
+  height: 35px;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--blanc-casse);
+}
+
+/* Conteneur du nombre de notification non lues REMPLI */
+.unread_count {
+ position: relative;
+border-radius: 5px;
+  border: 1px solid var(--accent);
+  width: 25px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  scale: 1;
+  opacity: 1;
+  aspect-ratio: 1;
+  transition: scale ease-out .2s;
+  background: var(--surface);
+ color: var(--texte);
+ font-size: 15px;
+
+}
+
+/* Conteneur du nombre de notification non lues VIDE */
+.unread_count:empty {
+  position: absolute;
+  scale: 0;
+  opacity: 0;
+  transition: all ease-out .2s;
+}
+
+
+
+/* Menu des notifications FERMÉ */
+#notiffi_panel {
+  --menuSize: 500px;
+  /* taille du Menu */
+  width: var(--menuSize);
+  position: absolute;
+  z-index: 98;
+  top: 0;
+  right: 220.263px;
+  display: block;
+  flex-direction: column;
+  gap: 10px;
+  align-items: start;
+  background: var(--surface);
+  color: #1FF4FF;
+ padding: 15px;
+  padding-top: 50px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all ease .7s;
+ margin-top: 15px;
+  border-radius: 20px;
+  color: var(--accent-degrade);
+}
+
+/* Menu des notifications OUVERT */
+#notiffi_panel.open {
+visibility: visible;
+  opacity: 1;
+}
+
+  /* Désactive la barre de défilement dans le contenenur */
+  &::-webkit-scrollbar {
+    display: none;
+}
+
+/* Conteneur des notifications VIDE */
+.no_notification {
+  text-align: center;
+  font-style: italic;
+}
+
+/* Conteneur du footer du menu
+  (voir toutes les notifications, marquer comme lu, tout supprimer) */
+.notiffi_manage {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Conteneur des bouton d'action des notifications */
+.notiffi_actions {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  
+}
+
+  /* Bouton d'action */
+  button {
+    padding: 2px 10px;
+    background: var(--accent);
+    border-radius: 10px;
+    color: var(--surface);
+  display: inline-block;
+   
+    &:hover {
+      color: var(--primaire);
+    }
+}
+
+/* Apparence d'une notification */
+.notification {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 5px;
+  padding: 10px;
+  border-radius: 5px;
+  background: var(--surface-voile);
+  border: 1px solid transparent;
+  transition: border .2s;
+  animation: notiffiFadeIn 0.3s ease-in-out;
+ 
+ /* Notification au survol */
+  &:hover {
+    border-color: var(--surface-appuyee);
+  }
+  }
+  
+
+
+/* Animation d'apparition des notifications */
+@keyframes notiffiFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Apparence d'une notification NON LUE */
+.notification.unread {
+  background-color: var(--surface);
+}
+
+/* Conteneur des détails de la notification (avatar, icone) */
+.notif_details {
+  position: relative;
+  align-self: start;
+}
+
+/* Conteneur de l'avatar */
+.notif_avatar {
+  background: var(--surface);
+  height: 35px;
+  border-radius: 5px;
+  aspect-ratio: 1;
+
+  /* Image de l'avatar */
+  & img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+  }
+}
+
+/* Icone du type de la notification */
+.notif_icon {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: var(--surface);
+  width: 18px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+/* Icone lorsque la notification est non lue */
+.notification.unread .notif_icon {
+  color: var(--surface);
+  background: var(--primaire-profond);
+}
+
+/* Conteneur du texte et la date de la notification */
+.notif_content {
+  width: 100%;
+}
+
+/* Date de la notification */
+.notif_time {
+  font-size: var(--taille-petite);
+  opacity: .8;
+  margin-top: 5px;
+}
+
+/* Bouton de suppression de la notification */
+.notif_close {
+  background: transparent;
+  align-self: start;
+  font-size: 18px;
+  line-height: 0;
+  opacity: 0;
+  border-radius: 100px;
+  aspect-ratio: 1;
+  padding: 2px;
+  transition: all .3s;
+}
+
+/* Affiche le bouton de suppression au survol de la notification */
+.notification:hover .notif_close {
+  opacity: 1;
+}
+
+/* Alerte d'une notification */
+.notification.alert {
+  position: fixed;
+  width: 400px;
+  align-items: center;
+  z-index: 99;
+  bottom: 10px;
+  right: 10px;
+  background: var(--surface-appuyee);
+  transform: translateY(100%);
+  opacity: 0;
+  filter: blur(5px);
+  transition: all .5s ease-in-out;
+}
+
+.notification.alert.up {
+  transform: translateY(0%);
+  opacity: 1;
+  filter: blur(0);
+  transition: all .5s ease-in-out;
+}
+
+.alert_close {
+  background: var(--surface);
+  font-size: 18px;
+  line-height: 0;
+  border-radius: 100px;
+  aspect-ratio: 1;
+  padding: 2px;
+}

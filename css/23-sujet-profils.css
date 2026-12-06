@@ -1,0 +1,788 @@
+/* Sur cette feuille CSS se trouve : 
+- PROFIL FAUX COMPTE
+- FICHE DE LUMB
+- SPOILERS, CODES, CITATIONS,TW, HIDE
+- FICHE PRESENTATION
+- LABEL BOTTIN
+- Editeur de texte ( réponse, réponse rapide, boite à smiley)
+- Sujet normal
+- pagination
+- navigation (fil d'ariane...)
+- haut des sujets (titre + étoile reply...)*/
+
+/* PROFIL FAUX COMPTE */
+.row1 .viae_subProfil {display:none;}
+.sp_pseudo {margin:-25px -25px 15px -25px;text-transform:uppercase;text-align:center;font-family:Playfair Display;font-size:24px;font-weight:bold;letter-spacing:2px;line-height:28px;background:var(--surface);padding:5px;}
+.sp_avatar {width:200px;height:314px;border:5px solid var(--texte);margin:0 auto;}
+.sp_avatar img {height:304px;width:190px;}
+.sp_infos {margin:10px auto;height:150px;background:var(--surface);color:var(--texte);overflow:auto;width:200px;padding:8px 15px;font-size:11px;border-radius:0.75rem}
+.sp_infos img{max-width:170px;}
+
+/* FICHE OFFICIELLE */
+
+.VMfiche {
+    max-width: 650px;
+    margin: 0 auto;
+    border: double 30px transparent;
+    border-radius: 40px;
+    text-align: justify;
+    font-family: Calibri,sans-serif;
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--texte);
+    background-image: linear-gradient(var(--surface), var(--surface)), var(--entete-fond);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-clip: content-box,border-box;
+    background-origin: border-box;
+}
+
+.cadrefp {
+  background-image: var(--entete-fond);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding:30px;
+  border-radius: 30px;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.VMfiche_titre {
+    padding: 20px 10px;
+    border-bottom: solid 3px var(--entete-mention);
+    text-align: center;
+    font-family: "Playfair Display";
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 48px;
+    color: var(--entete-mention);
+}
+
+.VMfiche_txt {
+    padding: 30px;
+}
+
+.VMfiche_txt strong {
+    color: var(--accent);
+}
+
+.VMfiche_sstt {
+    margin: 20px 0;
+    padding: 7px;
+    text-transform: uppercase;
+    font-family: var(--police-affiche);
+    font-size: 24px;
+    line-height: 24px;
+    color: var(--blanc-pur);
+    background: var(--primaire-fonce);
+}
+
+.VMfiche a {
+    color: var(--primaire);
+}
+
+.awf-rp-1-content,
+.btd-container,
+.fiche_rp_arte {
+    color: var(--noir-pur);
+}
+
+.awf-rp-1-content div {
+    clear: none;
+}
+.staraf {
+  text-align: center;
+}
+
+.staraf::after {
+  content: "";            /* Indispensable pour que le pseudo-élément existe */
+  display: block;         /* Permet de lui donner une taille et de le centrer */
+  width: 10px;
+  height: 10px;
+  -webkit-mask-image: var(--forme-etoile);
+  -webkit-mask-size: 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--forme-etoile);
+  mask-size: 100%;
+  mask-repeat: no-repeat;
+  background-color: var(--puce-etoile);
+  margin: 2px auto;      /* 10px en haut/bas pour espacer les lignes, centré horizontalement */
+}
+  
+
+/*POINTS D'ACTIONS et formulaire d'édition*/
+
+.colonne {
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin: 0 auto;
+    gap: 25px;
+
+  }
+
+.capacite {
+  
+    font-family: Calibri,sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 25px;
+    color: var(--accent-clair);
+ }
+
+.VMfiche .VMfp_sstt {
+  margin-left: 30px;
+  margin-top: 20px;
+  font-size: 35px;
+}
+
+.points {
+    border-radius: 6px;
+    margin-left: 4px;
+    background: var(--primaire);
+    padding: 0px 5px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--surface);
+}
+
+/* --- OUTILS D'ÉDITION DE LA FICHE --- */
+/* Fiche en cours d'edition : ces trois regles n'existent qu'apres un clic
+   sur « editer », un etat que le banc de mesure ne visite jamais. */
+#prefiche_complete.en-edition .saisie {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.4) !important;
+    outline: none;
+    padding: 0 3px;
+}
+#prefiche_complete.en-edition .saisie:focus {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+}
+#prefiche_complete.en-edition .VMfp_infos {
+    opacity: 1 !important;
+    z-index: 50 !important;
+}
+.btn-ajout {
+    display: inline-block;
+    background: var(--primaire);
+    color: var(--surface);
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px 0;
+}
+/* SPOILERS, CODES, CITATIONS,TW */
+
+dl.codebox {
+    margin: 10px 0;
+    padding: 0;
+    background: rgba(255,255,255,0);
+  display: inline;
+}
+
+dl.codebox dt {
+    margin: 0;
+    padding: 10px;
+    border: none;
+    border-radius: 15px 15px 0 0;
+    text-transform: uppercase;
+    font-family: Bebas Neue;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    color: var(--blanc-casse);
+    background-image: linear-gradient(-90deg,var(--accent-clair), var(--accent));
+}
+
+dl.codebox dt span {
+    float: right;
+}
+
+dl.codebox:before {
+    display: none;
+}
+
+dl.codebox dd {
+    padding: 15px;
+    border-right: solid 3px var(--primaire-fonce);
+    border-bottom: solid 3px var(--primaire-fonce);
+    border-left: solid 3px var(--primaire-fonce);
+    border-radius: 0 0 15px 15px;
+    font-size: 14px;
+}
+
+.spoiler_content {
+    padding: 0;
+}
+
+blockquote {
+    padding: 20px 50px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+blockquote > div {
+    padding: 15px;
+    border-left: 5px solid var(--primaire-pale);
+    color: var(--blanc-pur);
+    background: var(--primaire-degrade);
+}
+
+blockquote cite {
+    font-family: Playfair display;
+    font-size: 18px;
+    color: var(--primaire-pale);
+}
+
+blockquote:before {
+    top: 26px;
+    right: 59px;
+    color: rgba(255,255,255,0.1);
+}
+
+/* code.hljs vivait ici. Cette regle ne stylait rien : elle ANNULAIT ce que
+   la feuille github-gist de highlight.js imposait aux blocs colores --
+   marge, couleur et fond blanc. highlight.js etant retire de
+   viewtopic_body.tpl, sa feuille ne vient plus, et il n y a plus rien a
+   annuler. Le rendu est le meme : dl.codebox dd ne fixe ni couleur ni
+   fond, donc le code herite de la couleur du message sur fond
+   transparent -- ce que la regle retablissait. */
+
+dl.codebox.spoiler dt {
+    background-image: linear-gradient(90deg,var(--accent), var(--accent-clair));
+}
+
+h2.post-content {
+    padding: 15px;
+    border: none;
+    font-family: var(--police-titre);
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 22px;
+    color: var(--texte);
+    /* Citait var(--indian-red), une variable qui n'a jamais existe. La
+       substitution etant invalide, ce titre n'a AUCUN degrade depuis
+       toujours -- on ecrit donc ce qui se voit reellement. Pour retablir
+       une intention plausible :
+       background-image: linear-gradient(-90deg, var(--accent-clair), var(--accent)); */
+    background-image: none;
+}
+
+h3.post-content {
+    padding: 10px;
+    border: none;
+    font-family: Bebas Neue;
+    font-size: 18px;
+    line-height: 18px;
+    background: var(--surface);
+}
+
+h4.post-content {
+    font-family: Playfair display;
+    font-size: 15px;
+}
+
+.spoil {
+    font-style: italic;
+    transition: 0.5s all;
+    filter: blur(3px);
+    -webkit-filter: blur(3px);
+}
+
+.spoil:hover {
+    transition: 0.5s all;
+    filter: blur(0px);
+    -webkit-filter: blur(0px);
+}
+
+/* Hide */
+.codebox.hidecode dd {
+  background: transparent;
+  opacity: 0.8;
+}
+
+/* FICHE PRESENTATION PERSONNAGES */
+
+.VMfp div::-webkit-scrollbar {
+    width: 7px;
+}
+
+.VMfp div::-webkit-scrollbar-thumb {
+    width: 4px;
+    background: var(--accent);
+}
+
+.VMfp div::-webkit-scrollbar-track {
+    border: 2px solid rgba(0,0,0,0.1);
+    background-color: var(--primaire-degrade);
+}
+
+.VMfp {
+    max-width: 650px;
+    text-align: justify;
+    font-family: Calibri,'Trebuchet MS',sans-serif;
+    font-size: 16px;
+    line-height: 18px;
+    background: var(--surface);
+  border-radius: 15px;
+}
+
+.VMfp .cadre_avatar{
+  margin-top: -75px;
+  position: absolute;
+  height: 362px;
+  width: 200px;
+  background-image: var(--profil-cadre);
+  background-size: 200px 362px;
+  z-index: 10;
+}
+
+.VMfp div {
+    scrollbar-color: var(--accent) var(--primaire-degrade);
+    scrollbar-width: thin;
+}
+
+.VMfp_tit {
+    height: 60px;
+    margin-left: 200px;
+    font-size: 35px;
+    border-bottom: solid 3px var(--entete-mention);
+    text-align: center;
+    font-family: "Playfair Display";
+    font-weight: 700;
+    padding: 15px;
+    color: var(--entete-mention);
+  
+}
+
+.VMfp_avatar {
+    position: absolute;
+    width: 200px;
+    height: 320px;
+    margin-top: -60px;
+    overflow: hidden;
+}
+
+.VMfp_avatar img {
+    width: 200px;
+  border-radius: 15px 15px 0px 15px;
+ 
+}
+
+.VMfp_infos {
+    z-index: 11;
+    position: absolute;
+    width: 200px;
+    height: 320px;
+    margin-top: -60px;
+    padding: 10px;
+    overflow: auto;
+    text-align: left;
+    color: var(--texte);
+    opacity: 0;
+    background: var(--surface);
+    transition: opacity 0.5s ease-in-out;
+  border-radius: 15px 0px 0px 15px;
+   border-right: 3px solid var(--trait-appuye);
+ 
+}
+
+.VMfp_infos:hover {
+    opacity: 1;
+}
+
+.VMfp_infos strong,
+.VMfp_txt strong {
+    color: var(--accent-clair);
+}
+
+.VMfp_txt {
+    height: 260px;
+    margin-left: 200px;
+    padding: 20px;
+    overflow: auto;
+    color: var(--texte);
+    background-color: var(--primaire-degrade);
+    border-radius: 0px 0px 15px 0px;
+}
+
+.VMfp_tit2 {
+font-family: var(--police-affiche);
+    border-bottom: solid 3px var(--entete-mention);
+    text-align: center;
+    font-family: "Playfair Display";
+    font-size: 25px;
+    font-weight: 700;
+    padding: 15px;
+    color: var(--entete-mention);
+}
+
+.VMfp_sstt {
+    padding: 4px;
+    text-transform: uppercase;
+    font-family: var(--police-affiche);
+    font-size: 24px;
+    line-height: 24px;
+    color: var(--primaire);
+    background-image: linear-gradient(90deg,var(--primaire), var(--primaire-degrade));
+}
+
+.VMfp_icon {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+  border-radius: 10px;
+  margin: 15px;
+  
+}
+
+.VMfp_icon img {
+    width: 100px;
+}
+
+.VMfp_lien {
+    height: 130px;
+    margin-left: 100px;
+    padding: 10px 30px;
+    border-radius: 0px 0px 10px 0px;
+    overflow: auto;
+    color: var(--texte);
+    background: var(--surface);;
+
+}
+
+.VMfp_lien b, .VMfp_infos b {
+    color: var(--accent);
+}
+
+/*LABEL BOTTIN*/
+
+.viae_label {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 0 8px;
+    border-radius: 15px;
+}
+
+
+
+.lbl-vert {
+    color: var(--blanc-pur);
+    background: #368200;
+}
+
+.lbl-orange {
+    color: var(--blanc-pur);
+    background: #F58727;
+}
+
+/* SUJETS */
+
+.SUJpost img {
+  max-width: 100%;
+}
+.SUJpost {
+  min-height: 400px;
+  position: relative;
+  background: var(--surface);
+  padding: 40px;
+}
+
+.SUJleft {
+  position: sticky;
+  top: 150px;
+  max-height: 580px;
+}
+.SUJleft:has(.altProfile) {
+  max-height: 630px;
+}
+.SUJright {
+  border-right: 10px solid var(--fond-page);
+}
+
+.SUJbloc {
+  display: flex;
+  border-radius: 30px;
+}
+
+.SUJright {
+    order: 1;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    overflow: hidden;
+    width: 100%;
+}
+.SUJleft {
+    background-position: 0 30px;
+}
+
+.SUJleft {
+    width: 325px;
+    flex-shrink: 0;
+    background-color: var(--primaire-profond);
+    background-image: var(--profil-fond-avatar);
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-left: 0;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    order: 2;
+}
+
+.SUJposts {
+    border-bottom: 10px solid var(--fond-page);
+}
+
+.SUJposts,
+.PROposts {
+    background: var(--accent-degrade);
+    text-align: right;
+}
+
+.SUJposts a {
+    color: white;
+    font-style: italic;
+    font-size: 16px;
+    margin-right: 1.5rem;
+    display: inline-block;
+}
+
+/* Forumactif laisse citer/modifier/supprimer/ip dans le template quoi qu'il
+   arrive, mais vide leur URL quand la permission manque : le lien reste,
+   mais renvoie vers la page elle-meme. On le cache dans ce cas precis, sans
+   toucher au lien de date qui, lui, a toujours une URL. */
+.SUJposts a[href=""] {
+    display: none;
+}
+
+.SUJ + .SUJ {
+  margin-top: 2rem;
+}
+.SUJ:nth-child(even) .PROnuage {
+  bottom: auto;
+    left: auto;
+  top:0;
+  right:0;
+  transform: scaleY(-1);
+}
+.PROnuage {
+    background: var(--nuage);
+    height: 171px;
+    width: 113px;
+    position: absolute;
+    background-size: cover;
+    transform: scaleX(-1);
+    left: 0;
+    bottom: 0;
+}
+
+
+
+
+
+.signature_div {
+    padding: 0 25px 40px 25px;
+    border-top: 3px solid rgba(0,0,0,0.1);
+}
+
+
+
+.mentiontag {
+    color: var(--blanc-pur);
+    background: var(--primaire-pale);
+}
+
+/* REPONSE RAPIDE + EDITEUR */
+
+.SUJqrep {
+    width: 100%;
+}
+
+ 
+
+#iframe-smilies-qr {
+    background-color: transparent;
+    display: block;
+}
+
+#iframe-smilies-qr .smiley-element img {
+  border: solid 5px transparent;
+}
+  
+
+.SUJqrep .h3 {
+    display: none;
+}
+
+fieldset dl:hover dt label {
+    color: var(--texte);
+}
+
+.row1,
+.row2,
+table.table1 .row3,
+table.table1 tbody td {
+    /* Citait var(--semi-transparent), qui n'a jamais existe -- la variable
+       definie s'appelle --semitransparent1 (aujourd'hui --surface-voile).
+       Une substitution invalide fait retomber la propriete sur sa valeur
+       initiale : ce fond est donc transparent depuis toujours. On l'ecrit
+       tel quel pour ne rien changer. Pour retablir l'intention d'origine :
+       background: var(--surface-voile); */    background: transparent;
+}
+
+.row1 h3 {
+    border-bottom: none;
+    text-transform: uppercase;
+    font-family: Calibri;
+    font-size: 14px;
+    font-style: normal !important;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: var(--texte);
+    background: var(--primaire-pale);
+}
+
+/*** ------------------------------- ***/
+/*** PAGINATIONS -------------------- ***/
+
+
+/* Le style de la pagination (ronds numerotes, lien actif, survol) est
+   desormais entierement dans 03-preset.css. */
+
+/*suppression de l'image-lien "aller à la page suivante" */
+.page-topic span a:last-child,
+.pag-img {
+  display: none;
+}
+
+/* HAUT SUJET */
+.SUJhead {
+  display: flex;
+  position: relative;
+  margin-top: 75px;
+  margin-bottom: 20px;
+}
+.SUJtit {
+  background: var(--sujet-titre-fond);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 10px;
+  width: 100%;
+}
+.SUJtit::before {
+  content:'';
+  position: absolute;
+  width: 100%;
+  height: 75px;
+  top: -75px;
+  background: var(--sujet-titre-image) no-repeat 50%;
+}
+.SUJtit .SUJariane a {
+  color: var(--sujet-titre-lien);
+}
+.SUJh2 {
+  font: 36px "Playfair Display";
+  font-weight: bold;
+  color: var(--primaire-pale);
+}
+.SUJanswer {
+  width: 0px;
+  height: 100%;
+  display: block;
+  position: relative;
+  z-index: 20;
+}
+.SUJanswer::before {
+  content: '';
+  position: absolute;
+  background: var(--sujet-repondre);
+  width: 144px;
+  height: 144px;
+  left: -94px;
+  top: -34px;
+}
+.SUJsstit {
+  background: var(--surface-alt);
+  color: var(--sujet-soustitre-texte);
+  border-bottom: 6px solid var(--accent-clair);
+  border-radius: 30px;
+  width: 325px;
+  flex-shrink: 0;
+  font: 20px "Playfair Display";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 40px;
+  overflow: auto;
+  font-weight: bold;
+}
+
+/* NAVIGATION FORUMS */
+.LISTT {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  white-space: nowrap;
+  color:transparent;
+}
+[data-text]:hover span {
+  color:transparent;
+}
+[data-text]:hover:before {
+  color:inherit;
+}
+[data-text]:before {
+  content:attr(data-text);
+  position: absolute;
+  font-style:italic;
+  color: transparent;
+  left:0;
+}
+[data-text] {
+  font: 18px "Playfair Display";
+  color:var(--blanc-pur) !important;
+  position: relative;
+  font-style: normal !important;
+}
+.SUJnew, .SUJariane {
+  display:flex;
+  align-items: center;
+}
+.LISTT .SUJnew, .LISTT .SUJariane {
+  background: var(--primaire);
+  padding: 2px 20px 5px 20px;
+  border-radius: 30px;
+}
+.SUJstar {
+  -webkit-mask-image: var(--forme-etoile);
+  -webkit-mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--forme-etoile);
+  mask-size: cover;
+  mask-repeat: no-repeat;
+  background-color: var(--etoile);
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+}
+
+[data-color-scheme="saison"] .staraf::after {
+  filter: contrast(2) hue-rotate(-56deg) saturate(2.1);
+}
+
+[data-color-scheme="saison"] .VMfiche {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}
+
+[data-color-scheme="saison"] .cadrefp {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}

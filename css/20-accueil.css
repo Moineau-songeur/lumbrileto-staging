@@ -1,0 +1,566 @@
+/* ======================================================================
+   PAGE D'ACCUEIL
+   ---------------------------------------------------------------------
+   Ces règles vivaient EN DOUBLE : ici, et dans un <style> de la page
+   h7-page-d-accueil-lumbrileto du panneau d'administration. Cette
+   seconde copie, injectée en AJAX, arrivait en dernier dans le DOM et
+   l'emportait — cette feuille-ci était donc entièrement inerte.
+
+   L'inline a été supprimé. Trois conséquences, voulues :
+
+     - le bloc est désormais centré par « left:50% + translateX(-50%) »
+       au lieu d'un décalage fixe « margin:200px 0 0 150px » ;
+     - les flèches de .bltop passent par var(--accueil-fleche-haut) et
+       var(--accueil-fleche-bas) au lieu d'URL en dur ;
+     - les variables de thème ne sont plus redéfinies : le thème clair
+       s'applique enfin à la première visite (voir 01-tokens.css).
+
+   Cette feuille n'est servie que sur l'index (« PAGE D'ACCUEIL » dans le
+   panneau) : rien de ce qu'elle contient ne peut deborder ailleurs.
+   ===================================================================== */
+
+
+/*Block Page d'acceuil*/
+.PAblock{
+  width: var(--largeur-accueil);
+  height:826px;
+  background-image:var(--accueil-visuel);
+  background-size: cover;
+  background-position: center;
+  position:relative;
+  /* .introduction centre deja ce bloc (display:flex + justify-content) */
+  margin: 0 auto;
+}
+
+.PAblock::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:var(--accueil-decor);
+  background-size: cover;
+  background-position: center;
+  z-index: 4;
+  pointer-events: none;
+}
+    
+.maison{
+  position: absolute;
+  width: 168px;
+  height:121px;
+  background:var(--accueil-maison);
+  top: 27px;
+  left: 42.1%;
+  z-index:5
+}
+.maison:hover{
+  background:var(--accueil-maison-survol);
+}
+
+.pinterest {
+  position: absolute;
+  width: 51px;
+  height: 68px;
+  background-image:var(--accueil-pinterest);
+  top: 9.5%;
+    right: 7.2%;
+  z-index:5
+}
+   
+.pinterest:hover {
+    background:var(--accueil-pinterest-survol)
+}
+    
+.ts {
+  position: absolute; 
+    bottom: 43%;
+    right: 9.3%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index:5;
+  
+}
+
+.ts a {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 48px;
+  width: 47px;
+  -webkit-mask-image: var(--forme-etoile);
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: var(--forme-etoile);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  background-color: var(--etoile);
+  color:var(--primaire-fonce);
+  font-family: "Playfair Display";
+  font-size: 30px;
+  text-decoration: none;
+}
+
+.ts a:nth-child(2), .ts a:nth-child(4) {
+  background-color: var(--etoile-alt);
+}
+    
+.discord {
+  position: absolute;
+  width: 75px;
+  height: 57px;
+  background-image:var(--accueil-discord);
+  bottom: 30px;
+  left: 46.4%;
+  z-index:5;
+}
+    
+/*Sujets récents module*/
+
+/*** Le bloc qui contient le widget ***/
+#bloc-sujets-recents,
+#bloc-sujets-recents * {
+  border: none;
+  box-shadow: none;
+  outline: none;
+  text-align:start;
+}
+#bloc-sujets-recents{
+    box-sizing: border-box;
+    width: 320px;
+    height: 350px;
+    /* C'est cette ligne, et elle seule, qui donne sa barre de defilement
+       au bloc. AngularJS etait charge sur tout le forum pour l'animer en
+       plus ; il n'y arrivait pas, et ce n'est pas souhaite. */
+    overflow: auto;
+    margin-top: -15px;
+    border: none;
+    box-shadow: none;
+    /* padding etait declare deux fois dans ce bloc, 10px puis 5px : la
+       premiere valeur etait ecrasee sur place. Et scrollbar-width: none
+       y figurait aussi, alors que la regle suivante le remet a thin. */
+    padding: 5px;
+}
+
+/*** Le widget ***/
+.sujets-recents{
+    padding-left: 20px;
+   
+}
+/*** Titre ***/
+.h3{
+    display:none;
+}
+    
+/*** Sujet ***/
+#bloc-sujets-recents{
+    /* Firefox */
+  scrollbar-color:var(--accueil-doux) transparent;
+  scrollbar-width:thin;
+  }
+/* Chrome / Edge / Safari */
+#bloc-sujets-recents::-webkit-scrollbar {
+  width: thin;
+}
+#bloc-sujets-recents::-webkit-scrollbar-track {
+  background: transparent;
+}
+#bloc-sujets-recents::-webkit-scrollbar-thumb {
+  background-color: var(--accueil-doux);
+  border-radius: 10px;
+}
+#bloc-sujets-recents::-webkit-scrollbar-button {
+  background: transparent;
+}
+   
+#bloc-sujets-recents .topic,
+#bloc-sujets-recents .mod-recent-row {
+  display: block;
+  margin:5px;  
+}
+    
+#bloc-sujets-recents .topic a {
+  display: block;
+  line-height: 1.3;
+}
+#bloc-sujets-recents .mod-recent-author a {
+  font-size: 12px;
+}
+
+.topic::before,
+.marquee .mod-recent-row::before{
+    content: "•";
+    padding-right: 5px;
+}
+
+#bloc-sujets-recents a,
+#bloc-sujets-recents a.topictitle {
+  color:var(--accueil-lien);
+  font-size: 15px;
+  font-family: "Playfair Display";
+  text-decoration: none;
+  display:block;
+}
+.mod-recent-author,
+.mod-recent-time {
+  font-size: 11px;
+  margin-bottom:10px;
+    color:var(--accueil-legende);
+}
+#bloc-sujets-recents i,
+#bloc-sujets-recents svg,
+#bloc-sujets-recents img {
+  display: none;
+}
+
+.mod-recent-author {
+  font-size: 9px;
+  color: var(--accueil-doux);
+  display:inline-block;
+  margin-left:10px;
+}
+
+.mod-recent-info::before{
+    content: none;
+}
+/*Fin sujets récents*/    
+
+/*Grid de la PA*/
+.gridblock{
+  position:absolute;
+  top:200px;
+left:50%;
+transform:translateX(-50%);
+  margin: 0;
+  /* le visuel, moins 50px de retrait de chaque cote */
+  max-width: calc(var(--largeur-accueil) - 100px);
+  max-height:750px;
+  display:grid;
+  grid-template-columns:358px 140px 350px;
+  grid-template-rows:320px 300px;
+  gap: 10px;
+  text-align: justify;
+  white-space: pre-line;
+  overflow: visible;
+  z-index:2;
+}
+
+.gridblock new{
+  grid-column-start:1;
+  grid-column-end:2;
+  grid-row-start:1;
+  grid-row-end:2;
+  }
+
+.gridblock top{
+  grid-column-start:2;
+  grid-column-end:3;
+  grid-row-start:1;
+  grid-row-end:3;
+  }
+
+.gridblock drsujet{
+  grid-column-start:3;
+  grid-column-end:4;
+  grid-row-start:1;
+  grid-row-end:3;
+  }
+
+.gridblock event{
+  grid-column-start:1;
+  grid-column-end:2;
+  grid-row-start:2;
+  grid-row-end:3;
+  }
+
+/*Intérieur de la PA*/
+.blnews{
+  height:300px;
+  width:330px;
+  background: var(--accueil-carte);
+  border-radius:20px;
+  font-size:12px;
+  
+/* scrollbar */
+  scrollbar-color: var(--accueil-doux) transparent;
+  scrollbar-width: thin;
+}
+
+.blnews-content{
+  width : 270px;
+  height: 240px;
+  overflow: auto;
+  margin: 15px 30px;
+}
+
+/* Chrome / Edge / Safari */
+.blnews-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.blnews-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.blnews-content::-webkit-scrollbar-thumb {
+  background-color: var(--accueil-doux);
+  border-radius: 10px;
+}
+
+    
+.blnews date{
+  background-color:var(--accueil-doux);
+  color:white;
+  font-family: "Playfair Display";
+  font-size:18px;
+  padding:4px 8px;
+    border-radius: 15px;
+}
+.blnews titre{
+  color:var(--accueil-titre);
+  font-family: "Playfair Display";
+  font-size:23px;
+  font-weight:bold;
+  margin-left:5px;
+}
+
+.bltop{
+  height:450px;
+  width:120px;
+  border-radius:20px;
+    margin-top: -50px;
+  }
+.bltop titre1{
+  display:flex;
+  align-items:center;
+  color:var(--texte-sur-primaire);
+  font-family: "Playfair Display";
+  font-size:30px;
+  font-weight:bold;
+    margin-top: 15px;
+}
+.bltop titre1::after{
+  content:"";
+  width:85px;
+  height:60px;
+  background: var(--accueil-fleche-haut) center / contain no-repeat;
+  flex-shrink:0;
+  margin-left: -10px;
+    }
+.bltop titre2{
+  display:flex;
+  align-items:center;
+  color:var(--primaire-clair);
+  font-family: "Playfair Display";
+  font-size:30px;
+  font-weight:bold;
+    margin-top: -25px;
+}
+.bltop titre2::before{
+  content:"";
+  width:56px;
+  height:40px;
+  background: var(--accueil-fleche-bas) center / contain no-repeat;
+  flex-shrink:0;
+  margin-left: -10px;
+  
+    }
+.carretop-container {
+  height:450px;
+  width:130px;
+  flex-wrap: wrap; 
+  display: flex;
+  align-content: flex-start;
+    margin-top: -10px;
+}
+.carretop-container img {
+  width:50px;
+  height:50px;
+  border:2px solid white;
+  object-fit: contain;
+  border-radius:10px;
+  margin:7px 8px 0 0;
+
+}
+
+.bldrsujet{
+  height:450px;
+  width:330px;
+  background :var(--accueil-carte);
+  border-radius:20px;
+  text-align:center;
+  }
+.bldrsujet hr{
+ width:80%;
+ border: none;
+  border-top: 1.5px solid var(--accueil-lien);
+    }
+ .drnsujets{ 
+    height:300px; 
+    margin-top:-10px;
+    text-align: start;
+    overflow:auto; 
+    padding-right:5px;
+    z-index:4;
+  }
+.lu{
+    color:var(--accent);
+    margin-right:10px;
+    }
+.nonlu{
+   color:var(--accueil-lien);
+    }
+
+.blevent{
+  height:120px;
+  width:330px;
+  background :url('https://2img.net/i.imgur.com/p6Khhr7.png');
+  border-radius:20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap:5px;
+  }
+.blevent .btn {
+  padding: 8px 20px;
+  background:var(--accueil-doux);
+  color: var(--blanc-pur);
+  font-family: "Playfair Display";
+  font-size: 18px;
+  border-radius:15px;
+}
+.blevent .btn1 {
+  padding: 8px 8px;
+  background:var(--primaire-fonce);
+  color:white;
+  font-family: "Playfair Display";
+  font-size: 18px;
+  text-transform: uppercase;
+  border-radius:15px;
+}
+.blevent a{
+    display: inline-block;
+}
+.introduction {
+    display: flex;
+    justify-content: center;
+}
+
+/* ---------- Rail de navigation (repères de catégories) -----------------
+   Repère vertical fixe a gauche de l'ecran : une ligne qui se remplit au
+   fil du defilement, et un point par categorie qui s'allume des qu'on
+   l'a depassee. Repris de la maquette de refonte (« rail de descente »),
+   adapte aux couleurs du forum -- degrade de remplissage et pastille
+   active retouches par theme, voir --accueil-rail-* (01-tokens.css),
+   au lieu du perevenche/or de la maquette.
+
+   Le balisage n'est PAS ici : 360-rail-navigation.js construit le <nav>
+   a partir des .category presentes dans le DOM, plutot que de coder les
+   ancres en dur. Une categorie peut etre ajoutee ou retiree du panneau
+   d'administration a tout moment (voir CLAUDE.md sur les rangs de
+   sous-forums) ; un rail fige s'en trouverait immediatement faux.
+
+   Colle au corps du forum (.main_forum, 1050px) a 70px de son bord
+   (30px demandes au depart, + 40px de plus vers la gauche ensuite).
+
+   N'apparait qu'a partir de 1440px : en dessous, il n'y a plus la place
+   de le poser a gauche du forum (1050px) sans chevaucher son contenu. */
+html { scroll-behavior: smooth; }
+
+.rail {
+    position: fixed;
+    top: 50%;
+    translate: 0 -50%;
+    left: max(16px, calc(50vw - (var(--largeur-forum) / 2) - 174px));
+    width: 104px;
+    z-index: 40;
+    display: none;
+}
+@media (min-width: 1440px) {
+    .rail { display: block; }
+}
+.rail-cap {
+    margin: 30px 0 14px;
+    padding-left: 15px;
+    font-family: var(--police);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--texte-sourd);
+}
+.rail-track {
+    position: relative;
+    height: min(42vh, 320px);
+}
+/* Le trait fin que la pastille dore semble descendre en remplissant. */
+.rail-track::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--accueil-rail-trait);
+    opacity: .5;
+}
+.rail-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 0;
+    background: linear-gradient(180deg, var(--accueil-rail-fill-debut), var(--accueil-rail-fill-fin));
+}
+.rail a {
+    position: absolute;
+    left: 0;
+    translate: 0 -50%;
+    padding-left: 15px;
+    white-space: nowrap;
+    font-family: var(--police);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--texte-sourd);
+    transition: color .3s ease;
+}
+.rail a:hover {
+    color: var(--accent-clair);
+    font-style: normal;
+    text-decoration: none;
+}
+.rail a.on { color: var(--accueil-rail-texte-actif); }
+/* Pastille : creuse par defaut, remplie une fois la categorie depassee. */
+.rail a::before {
+    content: "";
+    position: absolute;
+    left: -3.5px;
+    top: 50%;
+    translate: 0 -50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fond-page);
+    box-shadow: inset 0 0 0 1.5px var(--accueil-rail-trait);
+    transition: background-color .3s ease, box-shadow .3s ease;
+}
+.rail a.on::before {
+    background: var(--accueil-rail-point-actif);
+    box-shadow: 0 0 0 3px var(--fond-page), 0 0 8px 2px var(--accueil-rail-halo-actif);
+}
+
+[data-color-scheme="saison"] .ts a:nth-child(2), [data-color-scheme="saison"] .ts a:nth-child(4) {
+  filter: contrast(2) hue-rotate(-56deg) saturate(2.1);
+}
+
+[data-color-scheme="saison"] .pinterest {
+  filter: contrast(2) hue-rotate(-56deg) saturate(2.1);
+}
+
+[data-color-scheme="saison"] .discord {
+  filter: contrast(2) hue-rotate(-56deg) saturate(2.1);
+}

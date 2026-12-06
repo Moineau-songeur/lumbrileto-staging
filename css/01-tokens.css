@@ -1,0 +1,570 @@
+/* ======================================================================
+   TOKENS - source unique des variables de theme
+   ---------------------------------------------------------------------
+   Toutes les variables de theme du forum vivent ICI, et nulle part
+   ailleurs. Avant la refonte elles etaient reparties sur 8 feuilles,
+   dont deux definissaient la meme variable (--puce-etoile).
+
+   Ces blocs, dans cet ordre imperatif :
+     :root                          valeurs par defaut (aucun attribut)
+     [data-color-scheme="light"]    clair demande explicitement
+     [data-color-scheme="dark"]     sombre
+     [data-color-scheme="saison"]   troisieme theme, saisonnier (bouton
+                                     "citrouille" du .theme-switch) --
+                                     variante de "dark" (memes bleus de
+                                     charte), accent or remplace par
+                                     braise/ambre, et l'illustration
+                                     d'en-tete propre a la saison. Premier
+                                     brouillon, palette automne.
+
+   :root et les selecteurs d'attribut ont la MEME specificite (0,1,0) :
+   c'est l'ordre d'ecriture, et lui seul, qui departage. Ne pas
+   deplacer les blocs. [data-color-scheme="saison"] n'entre pas en
+   conflit avec "dark" (un element ne porte jamais les deux valeurs a la
+   fois) : son rang dans le fichier importe moins, il reste en dernier
+   par lisibilite.
+
+   Les variables LOCALES a un composant (.chronoline, .sceditor-container,
+   #notiffi_panel) restent dans leur feuille : elles ne relevent pas du
+   theme.
+   ===================================================================== */
+
+
+/* ==================================================================== */
+/*  VALEURS PAR DEFAUT                                                  */
+/*  S'appliquent quand <html> ne porte aucun data-color-scheme,          */
+/*  c'est-a-dire a la premiere visite d'un systeme en mode clair.        */
+/* ==================================================================== */
+:root {
+  color-scheme: light;
+  /* ---- Blancs et noirs ----------------------------------------- */
+  /* Les seuls jetons nommes par leur couleur, et les seuls sans variante
+     sombre : ils habillent des textes poses sur des fonds colores dans
+     les deux themes, ou un blanc reste un blanc. */
+  --blanc-pur: #f4f4f4;
+  --blanc-casse: #f4f4f4;
+  --noir-pur: #0F121A;
+  /* ---- Couleurs hors theme --------------------------------------- */
+  /* Posees sur des fonds qui ne changent pas, ou servant a distinguer
+     deux elements voisins : elles n'ont pas de variante sombre. */
+  /* Liens de la carte des derniers sujets. Suit --accueil-legende (donc bleu en sombre) : son voisin .lu suit var(--accent), qui lui vire au dore. */
+  --accueil-lien: var(--accueil-legende);
+  /* Le trait de la frise entre deux forums. */
+  --frise-trait: #2F3C57;
+  /* Gris de fond de la chatbox et de la messagerie, deux composants Forumactif qui ne suivent pas le theme. */
+  --gris-fond: #F4F4F4;
+  /* Boutons de la barre d'outils de la chatbox. */
+  --gris-bouton: #F4F4F4;
+
+  /* ---- Palettes propres aux composants -------------------------- */
+  /* La chatbox et le switcheroo ont leur gamme, etrangere a la charte
+     du forum. Sans variante sombre : ils n'en avaient pas non plus */
+  /* Onglet Personnage de la fiche de profil. Son voisin, l'onglet Compte, suit var(--profil-degrade) : les deux se lisent maintenant pareil. */
+  --profil-degrade-perso: #2F3C57;
+  /* Pastille du nombre de messages non lus. */
+  --chatbox-badge: #2F3C57;
+  /* Fond de la liste des membres dans la page de la chatbox. Voile clair
+     sur fond clair, voile noir sur fond sombre : il laisse voir la
+     bannière au travers. */
+  --chatbox-liste-fond: #f4f4f43b;
+
+  /* ---- Grille -------------------------------------------------- */
+  /* Ne dependent pas du theme. */
+  --largeur-accueil: 1169px;
+  --largeur-forum: 1050px;
+
+  /* ---- Texte --------------------------------------------------- */
+  /* Le nom dit le role. --texte vaut #0F121A en theme clair : c'est bien du texte, pas du noir. */
+  --texte: #0F121A;
+  --texte-doux: #2f3c57;
+  /* Attenue : mention de l'en-tete, onglet actif des pages annexes. Derive de
+     --texte, suit donc le theme sans declaration propre par theme. */
+  --texte-sourd: color-mix(in srgb, var(--texte) 50%, transparent);
+  --texte-sur-primaire: var(--blanc-casse);
+
+  /* ---- Surfaces ------------------------------------------------ */
+  /* Fonds, du plus courant au plus contraste. */
+  --fond-page: #B1CAE9;
+  --surface: var(--blanc-casse);
+  --surface-alt: var(--blanc-casse);
+  --surface-appuyee: #F4F4F4;
+  --surface-inverse: #2f3c57;
+  --surface-voile: #f4F4F4CC;
+
+  /* ---- Primaire ------------------------------------------------ */
+  /* Le bleu de la charte, qui vire au marine en theme sombre. Le nom dit une intensite, pas une teinte. */
+  --primaire: #7C98BF;
+  --primaire-clair: #B1CAE9;
+  --primaire-degrade: linear-gradient(#F4F4F4, #305281);
+  --primaire-fonce: #305281;
+  --primaire-pale: #F4F4F4;
+  --primaire-profond: #305281;
+  --trait-appuye: #7c98bf;
+
+  /* ---- Accent -------------------------------------------------- */
+  /* Brun en theme clair, or en theme sombre. */
+  --accent: #554b4c;
+  --accent-clair: #756059;
+  --accent-degrade: linear-gradient(90deg, #756059, #554B4C);
+
+  /* ---- Typographie, mesures et mouvement ----------------------- */
+  --bordure: 1px solid #e5e5e5;
+  --ombre: 0 0 20px #2f3c5730;
+  --police: "Open Sans";
+  --police-affiche: 'Bebas Neue', 'Roboto', Arial, Helvetica, sans-serif;
+  --police-titre: "Playfair Display";
+  --taille-moyenne: 16px;
+  --taille-normale: 14px;
+  --taille-petite: 12px;
+  --transition: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-rebond: cubic-bezier(0.43, 0.09, 0.38, 2.56);
+
+  /* ---- En-tete et barres --------------------------------------- */
+  --barre-fond: #7c98bf;
+  --barre-trait: var(--blanc-pur);
+  --categorie-bandeau: #b1cae9;
+  --entete-chouette: url('https://2img.net/i.imgur.com/nX1LFcx.png');
+  --entete-fond: url('https://2img.net/i.imgur.com/lNYUKpM.jpeg');
+  --entete-lettrine: url('https://2img.net/i.imgur.com/bLHBHPm.png');
+  --entete-mention: #554B4C;
+  /* Le fond de banniere est un SVG vectoriel (remplace les PNG imgur), en UN
+     FICHIER PAR THEME et non un seul : une image appelee en url() ne peut pas
+     prendre les couleurs du theme, il faut donc un dessin par ambiance.
+     D'ou la convention <dessin>-<theme>.svg -- -clair, -sombre, -saison --,
+     que local/couleurs-svg.html sait lire pour les modifier separement.
+     La version claire ne se deduit pas de la sombre par un simple
+     eclaircissement : ses traits passent du noir au blanc. */
+  --entete-ornement: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-clair.svg');
+  /* Le decor du bandeau existe aussi en 5 morceaux -- un groupe du dessin
+     par fichier (maisons, puis les 4 nuages), le reste transparent --
+     pour que .header_wrap:hover puisse deplacer chacun separement en CSS
+     (voir src/css/10-header-navbar.css). Toujours le FICHIER COMPLET
+     ci-dessus, pas ces morceaux, qui reste la reference pour --headerwrapafter
+     et pour un futur recoloriage : les morceaux sont des copies figees. */
+  --entete-ornement-maisons: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-maisons-clair.svg');
+  --entete-ornement-nuage-droit: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-droit-clair.svg');
+  --entete-ornement-nuage-haut-gauche: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-haut-gauche-clair.svg');
+  --entete-ornement-nuage-haut-milieu: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-haut-milieu-clair.svg');
+  --entete-ornement-nuage-bas-gauche: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-bas-gauche-clair.svg');
+  --entete-titre: url('https://2img.net/i.imgur.com/3D0KlXa.gif');
+
+  /* ---- Puces et ornements -------------------------------------- */
+  /* La silhouette de l'etoile (SVG vectoriel, remplace les anciens PNG)
+     est une forme unique et hors theme : elle ne change jamais, seule sa
+     couleur varie. Posee via mask-image sur les selecteurs qui l'emploient
+     (.ts a, .monomer-close, .SUJstar, .staraf::after, .chronoline div,
+     .LISTvues/.LISTreps...), avec la couleur prise dans le jeton
+     correspondant ci-dessous -- lui reste par theme, comme avant. */
+  --forme-etoile: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/etoile-forme.svg');
+  --etoile: #B7D0EE;
+  --etoile-alt: #FFFFFF;
+  --nuage: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/nuage-clair.svg');
+  --puce-etoile: #705A58;
+  --puce-etoile-alt: #7C98BF;
+  --puce-etoile-double: #1A2145;
+
+  /* ---- Categories et forums ------------------------------------ */
+  --annexes-image: url('https://2img.net/i.imgur.com/Kf1Kg2m.jpeg');
+  --forum-image: url('https://2img.net/i.imgur.com/oFMlyJY.png');
+  --forum-trait: #7C98BF;
+  --guidebook-image: url('https://2img.net/i.imgur.com/g8PCvtL.jpeg');
+  --personnages-image: url('https://2img.net/i.imgur.com/k70nAsh.jpeg');
+  --subf1: url('https://2img.net/i.imgur.com/VPdZGsa.jpeg');
+  --subf10: url('https://2img.net/i.imgur.com/ZAwIsKL.jpeg');
+  --subf11: url('https://2img.net/i.imgur.com/mIm20nq.jpeg');
+  --subf12: url('https://2img.net/i.imgur.com/MrQyliG.jpeg');
+  --subf13: url('https://2img.net/i.imgur.com/0sUMuRK.jpeg');
+  --subf14: url('https://2img.net/i.imgur.com/lwSSlMQ.jpeg');
+  --subf15: url('https://2img.net/i.imgur.com/8USaflw.jpeg');
+  --subf16: url('');
+  --subf2: url('https://2img.net/i.imgur.com/v6Whjq0.jpeg');
+  --subf3: url('https://2img.net/i.imgur.com/lbidKi6.jpeg');
+  --subf4: url('https://2img.net/i.imgur.com/xZViwwX.jpeg');
+  --subf5: url('https://2img.net/i.imgur.com/Osw3hj3.jpeg');
+  --subf6: url('https://2img.net/i.imgur.com/URsRjjf.jpeg');
+  --subf7: url('');
+  --subf8: url('https://2img.net/i.imgur.com/mobKQiH.jpeg');
+  --subf9: url('https://2img.net/i.imgur.com/klGpkQB.jpeg');
+
+  /* ---- Sujets -------------------------------------------------- */
+  --sujet-repondre: url(https://2img.net/i.imgur.com/7dPXtQq.png);
+  --sujet-soustitre-texte: #305281;
+  --sujet-titre-fond: #756059;
+  --sujet-titre-image: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/soleil-nuage-titre-clair.svg');
+  --sujet-titre-lien: var(--blanc-casse);
+
+  /* ---- Profils et membres -------------------------------------- */
+  /* Meme cadre vectoriel que --profil-cadre, un fichier par theme : une
+     image appelee en url() ne peut pas prendre les couleurs du theme. */
+  --membres-cadre: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/cadre-liste-membre-clair.svg');
+  /* Bouton "Points d'action" et titre de son panneau, dans .PROhead :
+     couleurs fournies par l'autrice, propres a cet element (pas de reference
+     a un autre jeton). */
+  --profil-action-fond: #F4F4F4;
+  --profil-action-texte: #554B4C;
+  --profil-bordure: #B1CAE9;
+  /* Le cadre de l'avatar est un SVG vectoriel (remplace les PNG imgur),
+     un fichier par theme : une image appelee en url() ne peut pas prendre
+     les couleurs du theme. Meme convention que le fond de banniere. */
+  --profil-cadre: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/cadre-avatar-clair.svg');
+  --profil-compte-texte: #756059;
+  --profil-degrade: linear-gradient(to right, #305281, #7c98bf);
+  --profil-fond-avatar: url("https://2img.net/i.imgur.com/mC3RDUE.jpeg");
+  --profil-stats-texte: #305281;
+
+  /* ---- Qui est en ligne ---------------------------------------- */
+  --qeel-cadre: url('https://2img.net/i.imgur.com/zij0BXc.png');
+  --qeel-fond: url('https://2img.net/i.imgur.com/erroctj.png');
+  --qeel-nouveau-texte: var(--blanc-pur);
+  --qeel-panneau: linear-gradient(180deg, #F4F4F4, #F4F4F4);
+  --qeel-partenaires: #756059;
+
+  /* ---- Formulaires --------------------------------------------- */
+  --formulaire-trait: url("https://2img.net/i.imgur.com/W3rIdDH.png");
+
+  /* ---- Page d'accueil ------------------------------------------ */
+  /* Tout ce qui n'existe que sur l'accueil. */
+  --accueil-carte: var(--blanc-pur);
+  --accueil-decor: url('https://2img.net/i.imgur.com/p3Knfwu.png');
+  --accueil-discord: url('https://2img.net/i.imgur.com/EaRkz4A.png');
+  --accueil-doux: #554B4C;
+  --accueil-fleche-bas: url("https://zupimages.net/up/26/08/34hi.png");
+  --accueil-fleche-haut: url("https://zupimages.net/up/26/08/2scw.png");
+  /* Declaree dans « PAGE D ACCUEIL » sous le nom --bg. Elle sert au
+     PORTAIL : la page HTML autonome reglee comme page d accueil pose
+     body { background: var(--bg) } dans son propre <style>. Ne PAS la
+     brancher sur le body de l index du forum : ce sont deux pages
+     differentes, et l index garde --fond-page comme tout le reste. */
+  --accueil-fond: linear-gradient(#F4F4F4, #305281);
+  --accueil-legende: #305281;
+  --accueil-maison: url('https://2img.net/i.imgur.com/8TbrLhC.png');
+  --accueil-maison-survol: url('https://2img.net/i.imgur.com/DqwCwp4.png');
+  --accueil-pinterest: url('https://2img.net/i.imgur.com/TfKuA0v.png');
+  --accueil-pinterest-survol: url('https://2img.net/i.imgur.com/VJ2aoPh.png');
+  --accueil-rail-fill-debut: var(--primaire-profond);
+  --accueil-rail-fill-fin: var(--blanc-casse);
+  /* Pastille active du rail de navigation. Pas de var(--accent) ici :
+     le marron du theme clair jurait a cet endroit precis, le bleu de
+     la charte (identique a --accueil-legende) passe mieux. */
+  --accueil-rail-halo-actif: #305281;
+  --accueil-rail-point-actif: #f4f4f4;
+  /* Lien depasse : meme bleu que --accueil-legende. */
+  --accueil-rail-texte-actif: var(--accueil-legende);
+  /* Trait du rail et anneau des pastilles au repos. Identique a
+     --trait-appuye en clair ; distinct pour pouvoir l'eclaircir en
+     sombre sans toucher les bordures qui partagent --trait-appuye. */
+  --accueil-rail-trait: #7c98bf;
+  --accueil-titre: #305281;
+  --accueil-visuel: url('https://2img.net/i.imgur.com/04FrAPA.png');
+}
+
+
+/* ==================================================================== */
+/*  THEME SOMBRE                                                        */
+/* ==================================================================== */
+[data-color-scheme="dark"] {
+  color-scheme: dark;
+
+  /* ---- Texte --------------------------------------------------- */
+  /* Le nom dit le role. --texte vaut #0F121A en theme clair : c'est bien du texte, pas du noir. */
+  --texte: var(--blanc-casse);
+  --texte-doux: #c7c5cd;
+  --texte-sur-primaire: #A48502;
+
+  /* ---- Surfaces ------------------------------------------------ */
+  /* Fonds, du plus courant au plus contraste. */
+  --fond-page: #0F121A;
+  --surface: #0F121A;
+  --chatbox-liste-fond: #0000003b;
+  --surface-alt: #101D35;
+  --surface-appuyee: #2F3C57;
+  --surface-inverse: var(--blanc-casse);
+  --surface-voile: #0F121A99;
+
+  /* ---- Primaire ------------------------------------------------ */
+  /* Le bleu de la charte, qui vire au marine en theme sombre. Le nom dit une intensite, pas une teinte. */
+  --primaire: #305281;
+  --primaire-clair: #7d8fa4;
+  --primaire-degrade: linear-gradient(#101D35, #0F121A);
+  --primaire-fonce: #101D35;
+  --primaire-pale: #7d8fa4;
+  --primaire-profond: #101D35;
+  --trait-appuye: #101D35;
+
+  /* ---- Accent -------------------------------------------------- */
+  /* Brun en theme clair, or en theme sombre. */
+  --accent: #A48502;
+  --accent-clair: #CEB54C ;
+  --accent-degrade: linear-gradient(90deg, #CEB54C, #A48502);
+
+  /* ---- Typographie, mesures et mouvement ----------------------- */
+  --bordure: 1px solid #2F3C57;
+  --ombre: 0 0 20px var(--surface);
+  --police-affiche: 'Bebas Neue', 'Roboto', Arial, Helvetica, sans-serif;
+
+  /* ---- En-tete et barres --------------------------------------- */
+  --barre-fond: #0F121A;
+  /* Blanc plutot que le bleu-gris d'origine : les fleches haut/bas n'ont
+     plus de fond derriere elles en theme sombre, ce gris devenait trop
+     discret sur le degrade de la barre de nav. */
+  --barre-trait: var(--blanc-pur);
+  --categorie-bandeau: linear-gradient(90deg, #CEB54C, #A48502);
+  --entete-chouette: url('https://2img.net/i.imgur.com/prvTQHC.png');
+  --entete-fond: url('https://2img.net/i.imgur.com/NVbJbse.png');
+  --entete-lettrine: url('https://2img.net/i.imgur.com/4WyRu7r.png');
+  --entete-mention: #A48502;
+  --entete-ornement: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-sombre.svg');
+  --entete-ornement-maisons: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-maisons-sombre.svg');
+  --entete-ornement-nuage-droit: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-droit-sombre.svg');
+  --entete-ornement-nuage-haut-gauche: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-haut-gauche-sombre.svg');
+  --entete-ornement-nuage-haut-milieu: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-haut-milieu-sombre.svg');
+  --entete-ornement-nuage-bas-gauche: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-bas-gauche-sombre.svg');
+  --entete-titre: url('https://2img.net/i.imgur.com/saTbJOR.gif');
+
+  /* ---- Puces et ornements -------------------------------------- */
+  --etoile: #7D8FA5;
+  --etoile-alt: #B49C38;
+  --nuage: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/nuage-sombre.svg');
+  --puce-etoile: #B49C38;
+  --puce-etoile-alt: #7D8FA4;
+  --puce-etoile-double: #7D8FA4;
+
+  /* ---- Categories et forums ------------------------------------ */
+  --annexes-image: url('https://2img.net/i.imgur.com/xZO7IyJ.gif');
+  --forum-image: url('https://2img.net/i.imgur.com/Vd48KHD.png');
+  --forum-trait: #7d8fa4;
+  --guidebook-image: url('https://2img.net/i.imgur.com/lkmTRsK.gif');
+  --personnages-image: url('https://2img.net/i.imgur.com/mpRE5ey.gif');
+  --subf1: url('https://2img.net/i.imgur.com/wjAw6w0.jpeg');
+  --subf10: url('https://2img.net/i.imgur.com/h7xunyV.jpeg');
+  --subf11: url('https://2img.net/i.imgur.com/ojweYiM.jpeg');
+  --subf12: url('https://2img.net/i.imgur.com/DPJP9Mm.jpeg');
+  --subf13: url('https://2img.net/i.imgur.com/zyFFbgS.jpeg');
+  --subf14: url('https://2img.net/i.imgur.com/tBeRni7.jpeg');
+  --subf15: url('https://2img.net/i.imgur.com/pJPK1Ji.jpeg');
+  --subf16: url('');
+  --subf2: url('https://2img.net/i.imgur.com/Xtkp84G.jpeg');
+  --subf3: url('https://2img.net/i.imgur.com/p9Id6AC.jpeg');
+  --subf4: url('https://2img.net/i.imgur.com/QDrCMj8.jpeg');
+  --subf5: url('https://2img.net/i.imgur.com/orQH7W6.jpeg');
+  --subf6: url('https://2img.net/i.imgur.com/uslPcPi.jpeg');
+  --subf7: url('');
+  --subf8: url('https://2img.net/i.imgur.com/o2H2BvR.jpeg');
+  --subf9: url('https://2img.net/i.imgur.com/WS6zIZG.jpeg');
+
+  /* ---- Sujets -------------------------------------------------- */
+  --sujet-repondre: url(https://2img.net/i.imgur.com/veyDl1l.png);
+  --sujet-soustitre-texte: #7d8fa4;
+  --sujet-titre-fond: #0F121A;
+  --sujet-titre-image: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/soleil-nuage-titre-sombre.svg');
+  --sujet-titre-lien: #305281;
+
+  /* ---- Profils et membres -------------------------------------- */
+  --membres-cadre: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/cadre-liste-membre-sombre.svg');
+  --profil-action-fond: #0F121A;
+  --profil-action-texte: #7D8FA4;
+  --profil-bordure: #101D35;
+  --profil-cadre: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/cadre-avatar-sombre.svg');
+  --profil-compte-texte: #CEB54C;
+  --profil-degrade: linear-gradient( to right, #101D35, #305281);
+  --profil-fond-avatar: url("https://2img.net/i.imgur.com/b8ILgYY.jpeg");
+
+  /* ---- Qui est en ligne ---------------------------------------- */
+  --qeel-cadre: url('https://2img.net/i.imgur.com/fkz2LIj.png');
+  --qeel-fond: url('https://2img.net/i.imgur.com/he0qrim.png');
+  --qeel-nouveau-texte: #CEB54C;
+  --qeel-panneau: linear-gradient(180deg, #0F121A, #101D35);
+  --qeel-partenaires: #305281;
+
+  /* ---- Formulaires --------------------------------------------- */
+  --formulaire-trait: url("https://2img.net/i.imgur.com/Q776LMP.png");
+
+  /* ---- Page d'accueil ------------------------------------------ */
+  /* Tout ce qui n'existe que sur l'accueil. */
+  --accueil-carte: linear-gradient(#0F121A,#101D35);
+  --accueil-decor: url('https://2img.net/i.imgur.com/NQKJVFq.png');
+  --accueil-discord: url('https://2img.net/i.imgur.com/beS23df.png');
+  --accueil-doux: #7d8fa4;
+  --accueil-fleche-bas: url("https://2img.net/i.imgur.com/s78BAi1.png");
+  --accueil-fleche-haut: url("https://2img.net/i.imgur.com/euZ8C5J.png");
+  --accueil-fond: linear-gradient(#101D35, #0F121A);
+  --accueil-legende: #7d8fa4;
+  --accueil-maison: url('https://2img.net/i.imgur.com/C22mT9D.png');
+  --accueil-maison-survol: url('https://2img.net/i.imgur.com/BwUI8Dd.png');
+  --accueil-pinterest: url('https://2img.net/i.imgur.com/wtRrP24.png');
+  --accueil-pinterest-survol: url('https://2img.net/i.imgur.com/4QaaHu8.png');
+  /* Rail de navigation : le bleu vif du depart tranchait mal sur fond
+     quasi noir avant que le defilement commence ; --accueil-legende
+     (le meme bleu-gris que le reste de la charte en sombre) prend le
+     relais. La fin du degrade ne change pas (--accent, or). */
+  --accueil-rail-fill-debut: var(--accueil-legende);
+  --accueil-rail-fill-fin: var(--accent);
+  /* Inchangees en sombre : memes valeurs que --accent / --accent-clair,
+     le remplacement ne concerne que le theme clair. */
+  --accueil-rail-halo-actif: #CEB54C;
+  --accueil-rail-point-actif: #A48502;
+  /* Inchange : meme couleur que le texte actif d'origine. */
+  --accueil-rail-texte-actif: var(--texte);
+  /* Un peu plus clair que --trait-appuye (#101D35) : au repos, avant
+     tout defilement, le rail se voyait trop peu sur le fond presque
+     noir du theme sombre. */
+  --accueil-rail-trait: #7d8fa4;
+  --accueil-titre: #CEB54C;
+  --accueil-visuel: url('https://2img.net/i.imgur.com/EB2GolC.png');
+}
+
+
+/* ==================================================================== */
+/*  THEME SAISONNIER (automne) -- bouton "citrouille" du .theme-switch  */
+/*  ---------------------------------------------------------------------
+    Premiere proposition, validee sur les couleurs par l'autrice.
+    Copie du bloc sombre : memes bleus de charte (--primaire*), memes
+    images, a une exception pres (--entete-titre). Seul l'accent change
+    de teinte -- or -> braise/ambre -- et les neutres (--texte, --surface,
+    --fond-page) se rechauffent legerement. Le bouton du switcheroo
+    (data-scheme="saison") existait deja et ecrit "saison" dans
+    data-color-scheme -- ce bloc doit donc cibler exactement cette valeur,
+    pas "automne", sans quoi aucune regle ne s'applique et le theme retombe
+    sur :root (clair).
+   ===================================================================== */
+[data-color-scheme="saison"] {
+  color-scheme: dark;
+
+  /* ---- Texte --------------------------------------------------- */
+  /* Blanc casse -> creme chaud, comme la lueur du feu sur les images fournies. */
+  --texte: #f3ead9;
+  --texte-doux: #a89a89;
+  --texte-sur-primaire: #ef7b5a;
+
+  /* ---- Surfaces ------------------------------------------------ */
+  --fond-page: #040915;
+  --surface: #040915;
+  --chatbox-liste-fond: #0000003b;
+  --surface-alt: #101D35;
+  --surface-appuyee: #2F3C57;
+  --surface-inverse: #f3ead9;
+  --surface-voile: #0F121A99;
+
+  /* ---- Primaire ------------------------------------------------ */
+  /* Inchange : c'est ce bleu-la, deja present dans les images fournies (la banniere), qui donne son ambiance de nuit. */
+  --primaire: #305281;
+  --primaire-clair: #7D8FA4;
+  --primaire-degrade: linear-gradient(#101D35, #0F121A);
+  --primaire-fonce: #101D35;
+  --primaire-pale: #7d8fa4;
+  --primaire-profond: #040915;
+  --trait-appuye: #101D35;
+
+  /* ---- Accent -------------------------------------------------- */
+  /* Or (theme sombre) -> braise/ambre : seule la teinte de l'accent bouge, tiree des memes images. */
+  --accent: #9b2129;
+  --accent-clair: #ef7b5a;
+  --accent-degrade: linear-gradient(90deg, #EF7B5A, #9B2129);
+
+  /* ---- Typographie, mesures et mouvement ----------------------- */
+  --bordure: 1px solid #2F3C57;
+  --ombre: 0 0 20px var(--surface);
+  --police-affiche: 'Bebas Neue', 'Roboto', Arial, Helvetica, sans-serif;
+
+  /* ---- En-tete et barres --------------------------------------- */
+  --barre-fond: #0F121A;
+  --barre-trait: var(--blanc-pur);
+  --categorie-bandeau: linear-gradient(90deg, #9B2129, #EF7B5A);
+  --entete-chouette: url('https://2img.net/i.imgur.com/prvTQHC.png');
+  --entete-fond: url('https://2img.net/i.imgur.com/NVbJbse.png');
+  --entete-lettrine: url('https://2img.net/i.imgur.com/4WyRu7r.png');
+  --entete-mention: #EF7B5A;
+  --entete-ornement: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-saison.svg');
+  --entete-ornement-maisons: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-maisons-saison.svg');
+  --entete-ornement-nuage-droit: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-droit-saison.svg');
+  --entete-ornement-nuage-haut-gauche: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-haut-gauche-saison.svg');
+  --entete-ornement-nuage-haut-milieu: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-haut-milieu-saison.svg');
+  --entete-ornement-nuage-bas-gauche: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/fond-bann-nuage-bas-gauche-saison.svg');
+  /* Image fournie par l'autrice pour ce theme -- meme role que la carte "esprit brumeux" du theme sombre.
+     Prefixe 2img.net/ obligatoire : imgur renvoie 403 sur un lien direct depuis un autre domaine (verifie
+     avec et sans ce prefixe), c'est deja pour ça que toutes les autres images du fichier passent par la. */
+  --entete-titre: url('https://2img.net/i.imgur.com/jnRlYMe.gif');
+
+  /* ---- Puces et ornements -------------------------------------- */
+  --etoile: #7D8FA5;
+  --etoile-alt: #B49C38;
+  --nuage: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/nuage-saison.svg');
+  --puce-etoile: #B49C38;
+  --puce-etoile-alt: #7D8FA4;
+  --puce-etoile-double: #7D8FA4;
+
+  /* ---- Categories et forums ------------------------------------ */
+  /* Les 3 autres images fournies par l'autrice pour ce theme, meme prefixe
+     2img.net/ que --entete-titre (voir plus haut) -- sinon 403 d'imgur. */
+  --annexes-image: url('https://2img.net/i.imgur.com/dIbMXNT.gif');
+  --forum-image: url('https://2img.net/i.imgur.com/Vd48KHD.png');
+  --forum-trait: #101D35;
+  --guidebook-image: url('https://2img.net/i.imgur.com/bcuoljl.gif');
+  --personnages-image: url('https://2img.net/i.imgur.com/9QufZZw.gif');
+  --subf1: url('https://2img.net/i.imgur.com/wjAw6w0.jpeg');
+  --subf10: url('https://2img.net/i.imgur.com/h7xunyV.jpeg');
+  --subf11: url('https://2img.net/i.imgur.com/ojweYiM.jpeg');
+  --subf12: url('https://2img.net/i.imgur.com/DPJP9Mm.jpeg');
+  --subf13: url('https://2img.net/i.imgur.com/zyFFbgS.jpeg');
+  --subf14: url('https://2img.net/i.imgur.com/tBeRni7.jpeg');
+  --subf15: url('https://2img.net/i.imgur.com/pJPK1Ji.jpeg');
+  --subf16: url('');
+  --subf2: url('https://2img.net/i.imgur.com/Xtkp84G.jpeg');
+  --subf3: url('https://2img.net/i.imgur.com/p9Id6AC.jpeg');
+  --subf4: url('https://2img.net/i.imgur.com/QDrCMj8.jpeg');
+  --subf5: url('https://2img.net/i.imgur.com/orQH7W6.jpeg');
+  --subf6: url('https://2img.net/i.imgur.com/uslPcPi.jpeg');
+  --subf7: url('');
+  --subf8: url('https://2img.net/i.imgur.com/o2H2BvR.jpeg');
+  --subf9: url('https://2img.net/i.imgur.com/WS6zIZG.jpeg');
+
+  /* ---- Sujets -------------------------------------------------- */
+  --sujet-repondre: url(https://2img.net/i.imgur.com/veyDl1l.png);
+  --sujet-soustitre-texte: #7d8fa4;
+  --sujet-titre-fond: #0F121A;
+  --sujet-titre-image: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/soleil-nuage-titre-saison.svg');
+  --sujet-titre-lien: #305281;
+
+  /* ---- Profils et membres -------------------------------------- */
+  --membres-cadre: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/cadre-liste-membre-saison.svg');
+  --profil-action-fond: #040915;
+  --profil-action-texte: #9B2129;
+  --profil-bordure: #101D35;
+  --profil-cadre: url('https://cdn.jsdelivr.net/gh/Moineau-songeur/lumbrileto-images@main/cadre-avatar-saison.svg');
+  --profil-compte-texte: #EF7B5A;
+  --profil-degrade: linear-gradient(to right, #101D35, #305281);
+  --profil-fond-avatar: url("https://2img.net/i.imgur.com/b8ILgYY.jpeg");
+
+  /* ---- Qui est en ligne ---------------------------------------- */
+  --qeel-cadre: url('https://2img.net/i.imgur.com/fkz2LIj.png');
+  --qeel-fond: url('https://2img.net/i.imgur.com/he0qrim.png');
+  --qeel-nouveau-texte: #ef7b5a;
+  --qeel-panneau: linear-gradient(180deg, #0F121A, #101D35);
+  --qeel-partenaires: #305281;
+
+  /* ---- Formulaires --------------------------------------------- */
+  --formulaire-trait: url("https://2img.net/i.imgur.com/Q776LMP.png");
+
+  /* ---- Page d'accueil ------------------------------------------ */
+  --accueil-carte: linear-gradient(#0F121A,#101D35);
+  --accueil-decor: url('https://2img.net/i.imgur.com/NQKJVFq.png');
+  --accueil-discord: url('https://2img.net/i.imgur.com/beS23df.png');
+  --accueil-doux: #7d8fa4;
+  --accueil-fleche-bas: url("https://2img.net/i.imgur.com/s78BAi1.png");
+  --accueil-fleche-haut: url("https://2img.net/i.imgur.com/euZ8C5J.png");
+  --accueil-fond: linear-gradient(#101D35, #0F121A);
+  --accueil-legende: #9B2129;
+  --accueil-maison: url('https://2img.net/i.imgur.com/C22mT9D.png');
+  --accueil-maison-survol: url('https://2img.net/i.imgur.com/BwUI8Dd.png');
+  --accueil-pinterest: url('https://2img.net/i.imgur.com/wtRrP24.png');
+  --accueil-pinterest-survol: url('https://2img.net/i.imgur.com/4QaaHu8.png');
+  --accueil-rail-fill-debut: var(--accueil-legende);
+  --accueil-rail-fill-fin: var(--accent);
+  --accueil-rail-halo-actif: #ef7b5a;
+  --accueil-rail-point-actif: #9b2129;
+  --accueil-rail-texte-actif: var(--texte);
+  --accueil-rail-trait: #7D8FA4;
+  --accueil-titre: #9B2129;
+  --accueil-visuel: url('https://2img.net/i.imgur.com/EB2GolC.png');
+  --accueil-lien: var(--accueil-legende);
+}

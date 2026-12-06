@@ -1,0 +1,521 @@
+/* =====================================================================
+ *  CHATBOX — feuille de la page HTML, et NON du panneau CSS
+ * ---------------------------------------------------------------------
+ *  OÙ CECI SE COLLE. Ce fichier ne va pas dans les feuilles CSS de
+ *  l'administration, contrairement à toutes les autres du dossier. Il
+ *  vit dans la page HTML de la chatbox, celle que charge #frame_chatbox
+ *  via <object data="/chatbox/?page=front&">. C'est un document séparé.
+ *  Le placement vient d'un tutoriel Blank Theme ; s'en écarter romprait
+ *  le rendu.
+ *
+ *  CE DONT IL DÉPEND. Il n'emploie aucune couleur en dur : il lit les
+ *  jetons de 01-tokens.css. Cela suppose que cette page charge bien les
+ *  feuilles du forum — ce qui est déjà le cas aujourd'hui, puisque la
+ *  version d'origine s'appuyait de la même façon sur --proborder,
+ *  --noir, --blanc et compagnie sans jamais les définir. Si un jour la
+ *  chatbox apparaissait sans couleurs, c'est ce lien qu'il faudrait
+ *  vérifier en premier.
+ *
+ *  CE QUI A ÉTÉ CORRIGÉ EN PLUS DU RENOMMAGE :
+ *   - grid-row: 1 / sppan 2  ->  1 / span 2. Faute de frappe : la
+ *     déclaration était invalide et l'avatar ne couvrait qu'une ligne.
+ *   - .right-box:not(.style-buttons) posait background et padding deux
+ *     fois de suite dans le même bloc ; les premières valeurs étaient
+ *     écrasées sur place, donc mortes.
+ *   - div#help-button : width déclarée deux fois, la première morte.
+ *   - #divcolor & co : aspect-ratio déclarée deux fois à l'identique.
+ *   - --cbbtn et --bord étaient définis et employés nulle part, ni ici
+ *     ni dans le CSS du forum. Retirés.
+ *   - Blocs entièrement commentés retirés (ancienne pastille de
+ *     compteur, ancienne bordure du corps, ancien float de la liste).
+ *
+ *  RENOMMAGE :
+ *      --proborder         ->  --profil-bordure
+ *      --prodegrade-bleu   ->  --profil-degrade
+ *      --noir              ->  --surface
+ *      --blanc             ->  --texte
+ *      --middleblue        ->  --trait-appuye
+ *      --neutralDarker     ->  --surface-appuyee
+ *      --neutralDark       ->  --surface
+ *      --neutral           ->  --surface
+ *      --accentClr         ->  --primaire-profond
+ *      --contrastLighter   ->  --accent-clair
+ *      --textColor         ->  --texte-doux
+ *      --straw             ->  --accent
+ *      --list-transparente ->  --chatbox-liste-fond  (versé dans les jetons)
+ * ===================================================================== */
+
+
+/* ---- Structure ------------------------------------------------------ */
+
+#frame_chatbox { all: unset; }
+
+body.chatbox {
+    background: transparent !important;
+    margin-top: 0 !important;
+    border-radius: 30px;
+    height: 100vh;
+    position: relative;
+    display: grid;
+    grid-template-columns: 0px 1fr;
+    grid-template-rows: max-content 1fr max-content;
+    overflow: hidden;
+}
+
+div#tab_selector_cb {
+    display: block;
+    grid-column: 1;
+}
+
+
+/* ---- En-tête -------------------------------------------------------- */
+
+#chatbox_header {
+    border: 7px solid var(--profil-bordure);
+    grid-column: 1 / span 2;
+    background: var(--profil-degrade);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px 15px 20px;
+    border-radius: 25px 25px 0 0;
+    line-height: 1;
+
+    i { display: none; }   /* icône de Forumactif */
+}
+
+/* Forumactif ecrit le nom du salon ("General") en texte nu devant le
+   lien .chat-title ("ChatBox"), sans balise a part pour le viser seul.
+   .chat-title est sorti du flux (position:absolute, voir 31-chatbox.css)
+   pour son propre habillage : le h2 ne contient donc plus, visuellement,
+   que ce texte nu -- qui se superposait a "ChatBox", en dessous. Le
+   font-size:0 l'efface ; .chat-title garde le sien (fixe en px). */
+h2.chatbox-title {
+    margin: 0;
+    font-weight: 900;
+    font-size: 0;
+
+    a.chat-title {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+}
+
+/* Pastille du nombre de connectés : masquée, le compte figure déjà dans
+   la liste des membres. */
+#nb-users-connected { display: none; }
+
+ul#chatbox_main_options {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+}
+
+ul#chatbox_main_options li {
+    font-size: 0;
+
+    a {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        font-weight: 400 !important;
+    }
+
+    :not(#chatbox_display_archives) {
+        span[id*="chatbox_option_"] {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    }
+}
+
+#chatbox_option_disco i { display: none; }
+
+
+/* ---- Liste des membres ---------------------------------------------- */
+
+#chatbox_members,
+#chatbox_channels {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    background: var(--chatbox-liste-fond);
+    border-top: 7px solid var(--profil-bordure);
+    border-left: 7px solid var(--profil-bordure);
+    border-bottom: 7px solid var(--profil-bordure);
+    border-radius: 0 0 0 30px;
+    grid-column: 1;
+    margin-top: 35px;
+    padding: 10px 20px;
+    max-height: 100%;
+    overflow: auto;
+
+    ul {
+        margin-top: -10px !important;
+        padding: 10px !important;
+        list-style: none;
+        border-radius: 0 0 15px 15px;
+        background: var(--surface);
+    }
+}
+
+/* Espace entre les membres en ligne et les absents */
+.online-users:has(*) { margin-bottom: 30px !important; }
+
+/* Intitulés « en ligne » et « absent » */
+h4.member-title {
+    margin: 0 0 10px !important;
+    font-weight: normal;
+    gap: 10px;
+    align-items: center;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* Menu au clic droit sur un pseudo */
+#chatbox_contextmenu {
+    box-shadow: none;
+    padding: 2px 20px 2px 2px;
+    background: var(--surface-appuyee);
+    border-radius: 5px;
+    display: grid;
+    gap: 5px;
+
+    p { margin: 0 !important; }
+
+    .cb-menu-title {
+        font-size: 0;
+
+        .cb-menu-close {
+            font-size: 16px;
+            right: 5px !important;
+        }
+    }
+}
+
+
+/* ---- Messages ------------------------------------------------------- */
+
+#chatbox {
+    position: absolute;
+    background: var(--surface);
+    grid-column: 1;
+    grid-row: 2;
+    max-height: 100%;
+    overflow: auto;
+    padding: 25px 25px 80px;
+    border-left: 7px solid var(--profil-bordure);
+    border-right: 7px solid var(--profil-bordure);
+    border-bottom: 7px solid var(--profil-bordure);
+    border-radius: 0 0 30px 0;
+    margin-top: -49px;
+    margin-left: 180px;
+    inset: 49px 0 0 0;
+}
+
+.msg { all: unset; }   /* Ne pas retirer : annule la mise en forme de Forumactif. */
+
+/* Forumactif fixe la couleur des messages en style en ligne ; on impose
+   celle du thème. */
+[data-color-scheme] #chatbox .msg > span[style] { color: var(--texte) !important; }
+
+#chatbox > p {
+    position: relative;
+    border: none !important;
+    background: transparent;
+}
+
+@keyframes fadein {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Ne pas supprimer : masque les messages que Forumactif n'a pas encore
+   identifiés. */
+#chatbox > p[data-mid="undefined"] { display: none !important; }
+
+/* Annonce de connexion ou de déconnexion */
+#chatbox > p:has([style="color:green"], [style="color:red"]) {
+    color: var(--blanc-casse) !important;
+    width: max-content;
+    border-radius: 50px;
+    padding: 5px 10px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 30px;
+
+    .date-and-time { display: none; }
+
+    span[style] {
+        color: inherit !important;
+        strong { all: unset; }
+    }
+}
+
+/* Connexion : fond propre, distinct de la deconnexion. */
+#chatbox > p:has([style="color:green"]) {
+    background: var(--primaire);
+}
+
+#chatbox > p:has([style="color:red"]) {
+    background: var(--accent);
+}
+
+/* Avatar, pseudo et texte */
+.user-msg {
+    border: 2px solid var(--trait-appuye);
+    flex-grow: 1;
+    display: grid;
+    background: var(--surface);
+    padding: 7px 20px;
+    border-radius: 20px;
+}
+
+.user-msg:has(.cb-avatar) {
+    grid-template-columns: max-content 1fr;
+    column-gap: 10px;
+
+    > *:not(.cb-avatar) { grid-column: 2; }
+}
+
+.chatbox-username.chatbox-message-username { font-size: 12px; }
+
+#chatbox .user strong { font-size: 0; }   /* retire les deux points après le pseudo */
+#chatbox .user { display: block; padding: 0 !important; }
+
+#chatbox .cb-avatar {
+    all: unset;
+    border: none !important;
+    grid-column: 1;
+    /* « sppan » dans la version d'origine : declaration invalide, donc
+       l'avatar ne couvrait qu'une seule ligne de la grille. */
+    grid-row: 1 / span 2;
+    border-radius: 5px;
+    overflow: hidden;
+    padding: 0 !important;
+    width: 35px !important;
+    height: 35px !important;
+}
+
+#chatbox .cb-avatar > img {
+    object-fit: cover;
+    object-position: center;
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Bouton de suppression et horodatage, révélés au survol du message */
+#chatbox .cb_delete_msg {
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0;
+    margin: 10px 0 0 -35px !important;
+    display: block !important;
+    order: 2;
+
+    &::before {
+        content: "\f12a";
+        font-family: "Ionicons";
+        font-size: 12px;
+    }
+}
+
+#chatbox > p:hover .cb_delete_msg {
+    opacity: 1;
+    &::before { color: var(--accent) !important; }
+}
+
+#chatbox .date-and-time {
+    opacity: 0;
+    transition: opacity 0.3s;
+    position: absolute;
+    right: 35px;
+    top: 10px;
+}
+
+#chatbox > p:hover .date-and-time { opacity: 1; }
+
+
+/* ---- Pied : saisie du message --------------------------------------- */
+
+#chatbox_footer {
+    position: absolute;
+    border: 7px solid var(--profil-bordure);
+    grid-column: 2;
+    height: auto !important;
+    background: var(--profil-degrade);
+    border-radius: 0 0 25px 25px;
+    overflow: visible !important;
+    inset: auto 0 0 0;
+    padding: 6px 45px 6px 18px;
+}
+
+#chatbox_messenger_form .right-box.style-buttons {
+    width: 100%;
+
+    .text-field {
+        position: relative;
+        width: 100%;
+        display: flex;
+        gap: 5px;
+    }
+
+    input#message {
+        width: 100%;
+        padding: 8px 30px 8px 10px;
+        height: auto !important;
+        margin-left: 30px !important;
+    }
+}
+
+/* Boutons d'envoi et de smileys, posés par-dessus le champ */
+#submit,
+div#divsmilies {
+    cursor: pointer;
+    position: absolute;
+    z-index: 99;
+    background: transparent !important;
+    border: none;
+    height: 100%;
+    aspect-ratio: 1;
+    font-size: 18px;
+    opacity: 0.8;
+    transition: all 0.3s;
+
+    &:hover {
+        opacity: 1;
+        color: var(--primaire-profond);
+    }
+}
+
+#submit {
+    right: 0;
+    color: var(--primaire-profond);
+}
+
+#divsmilies {
+    box-shadow: none;
+    right: 35px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-clair);
+
+    > img { display: none; }
+
+    &::before {
+        content: "\f31c";
+        font-family: "Ionicons";
+    }
+}
+
+/* Menu de mise en forme, révélé au clic dans le champ */
+#chatbox_messenger_form .right-box:not(.style-buttons) {
+    background: var(--surface);
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 5px;
+    position: absolute;
+    bottom: 0;
+    transform: translateY(-80%);
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.3s;
+}
+
+#chatbox_messenger_form .right-box:not(.style-buttons).show {
+    transform: translateY(-130%);
+    visibility: visible;
+    opacity: 1;
+}
+
+#divcolor,
+#divgifs,
+.right-box label {
+    position: relative;
+    cursor: pointer;
+    border: none;
+    box-shadow: none;
+    width: 20px;
+    height: 100%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+
+    &:hover { background-color: var(--surface); }
+}
+
+.format-message:checked + label {
+    background: var(--surface) !important;
+    box-shadow: none !important;
+}
+
+/* Pastille de couleur, en bas à droite du bouton */
+#divcolor #divcolor-preview {
+    position: absolute;
+    bottom: -1px;
+    right: 0;
+    border-radius: 5px;
+    height: 7px !important;
+    width: 7px !important;
+}
+
+button#resetColor {
+    background: var(--surface);
+    height: 20px;
+    border-radius: 5px;
+    border: none;
+    color: var(--texte-doux);
+    cursor: pointer;
+
+    &:hover { color: var(--primaire-profond); }
+}
+
+div#help-button {
+    display: grid;
+    place-items: center;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    width: 26px;
+    height: 26px;
+    background: var(--surface);
+
+    &:hover { color: var(--primaire-profond); }
+}
+
+
+/* ---- Encart de connexion -------------------------------------------- */
+
+#cb_connect_option { top: 20% !important; }
+
+.cb_connect_name {
+    font-size: 16px !important;
+    letter-spacing: 0.5px;
+}
+
+.cb_connect_button span {
+    background: var(--surface);
+    border: none !important;
+
+    &:hover {
+        background-color: var(--primaire-profond);
+        color: var(--surface);
+    }
+}
+
+.cb_connect_avatar {
+    border-radius: 20px !important;
+    border: 5px solid var(--accent) !important;
+}

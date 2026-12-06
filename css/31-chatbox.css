@@ -1,0 +1,326 @@
+* {
+    border: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#frame_chatbox {
+    margin-top: 10px;
+    min-height: 560px;
+    resize: vertical;
+    overflow: hidden;
+    border-radius: 25px;
+    padding: 30px;
+    background: var(--entete-fond);
+}
+
+/*chatbox popup*/
+#frame_chatbox_popup {
+    min-height: 560px;
+    border-radius: 25px;
+    padding: 20px;
+    background: var(--entete-fond);
+}
+
+#frame_chatbox_popup iframe {
+    width: 100%;
+    min-height: 560px;
+    border: none;
+    border-radius: 20px;
+}
+
+li.person.active span.name {
+  color: var(--primaire) !important;
+  font-style: italic;
+   font-weight: 900;
+  font-size: 17px !important;
+  }
+
+li[data-cbid="0"] span.info span.status-msg:nth-of-type(2) {
+    display: none;
+}
+
+#chatbox_channels span.info {
+  display: grid;
+ }
+
+
+#chatbox_channels span.name {
+  font-size: 15px;
+  color: var(--accent);
+}
+
+/*chatbox*/
+
+#chatbox_members .member-title, 
+#chatbox_channels .member-title, 
+.channels-title {
+  margin: 0;
+  color: var(--blanc-casse);
+  background: var(--accent);
+  border-radius: 15px 15px 0px 0px;
+   text-align: center;
+    padding: .5em .25em;
+    font-size: 12px;
+    font-family: 'Roboto',sans-serif
+}
+
+.chatbox-title .chat-title {
+    color: var(--blanc-pur);
+    font: 25px "Playfair Display";
+    top: 15px;
+    position: absolute;
+  font-weight: 600;
+}
+
+#chatbox_popup {
+    float: right
+}
+
+#chatbox_bottom {
+    margin: -18px -18px 0;
+    transition: none
+}
+
+#chatbox_resize {
+    border-radius: 0 0 3px 0;
+    bottom: 0;
+    cursor: ns-resize;
+    padding: 6px;
+    position: absolute;
+    right: 0
+}
+
+
+
+.chatbox-options {
+    float: right;
+    font-size: 1.3rem;
+    list-style: none
+}
+
+.chatbox-options li {
+    color: var(--blanc-pur);
+    display: inline-block
+}
+
+.chatbox-options li a,.chatbox-options li label {
+    color: var(--blanc-pur)
+}
+
+
+
+#chatbox_members ul li,#chatbox_channels ul li {
+    margin: .5em;
+}
+
+
+ul.away-users:empty {
+    display: none;
+}
+
+ul.online-users:empty {
+    display: none;
+}
+
+
+#tab_selector_cb {
+    height: 30px;
+    width: 180px;
+    background: var(--surface);
+}
+
+#cb_switch_members,#cb_switch_channels {
+    width: 89px;
+    position: relative;
+    cursor: pointer;
+  border-left: 7px solid var(--profil-bordure);
+}
+
+.person .unread-messages {
+    background: var(--color_channel,var(--chatbox-badge));
+    height: 10px;
+    width: 10px;
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    border-radius: 50%;
+    display: none
+}
+
+#cb_switch_channels {
+    right: 0
+}
+
+.cb_active_btn {
+    background-color: var(--accent);
+    color: var(--texte-doux)
+}
+
+
+#chatbox>p:hover>.date-and-time {
+    opacity: 1
+}
+
+#chatbox .msg {
+    line-height: 1.526;
+    margin-top: 0;
+color: var(--texte);
+}
+
+
+/* opacity: .6 etait pose ici et dans 32-chatbox-page.css, qui fixe 0 puis
+   revele au survol. La page HTML de la chatbox chargeant apres les feuilles
+   du forum, sa valeur gagnait : celle-ci ne s'appliquait jamais. Le
+   margin-top reste, lui n'est pas repris ailleurs. */
+#chatbox .date-and-time,#chatbox .cb_delete_msg {
+    margin-top: 0
+}
+
+#chatbox .user-msg .cb-avatar {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    float: left;
+    height: auto;
+    margin-right: 0;
+    padding: 0 18px 0 0;
+    width: auto
+}
+
+#chatbox .user-msg .cb-avatar img {
+    background-color: var(--blanc-pur);
+    border-color: var(--blanc-pur);
+    border-radius: 38px;
+    border-style: solid;
+    border-width: 2px;
+    box-shadow: 0 1px 1px rgb(0 0 0 / .3),0 0 1px rgb(0 0 0 / .3);
+    display: block;
+    height: 38px;
+    width: 38px
+}
+
+.chatbox_row_1,.chatbox_row_2,.chatbox_row_3 {
+    overflow: hidden;
+    padding: 6px 18px
+}
+
+.chatbox_row_1 {
+    background-color: var(--blanc-pur)
+}
+
+.chatbox_row_2 {
+    background-color: var(--blanc-casse)
+}
+
+.chatbox_row_3 {
+    background-color: var(--gris-fond)
+}
+
+.memberlist_row_1 {
+    background-color: var(--blanc-pur)
+}
+
+#chatbox_footer label {
+    color: var(--blanc-pur)
+}
+
+#chatbox_footer #message {
+  margin: 0;
+   
+}
+
+#chatbox_footer #submit {
+    font-size: 1.8rem;
+    line-height: 27px;
+  height: 33px;
+    padding: 0 9px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.fontbutton,#help-button {
+    background-color: var(--surface);
+    color: var(--texte-doux);
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    float: left;
+    font-size: 1.3rem;
+    height: 27px;
+    line-height: 21px;
+    margin-right: 6px;
+    padding: 3px 9px;
+    vertical-align: middle;
+    width: auto
+}
+
+.fontbutton_normal {
+    background: var(--gris-bouton)
+}
+
+.fontbutton_selected {
+    background: var(--texte);
+    border: 1px solid var(--accent)
+}
+
+.fontbutton_clicked {
+    background: var(--primaire);
+    border: 1px solid var(--accent)
+}
+
+.fontbutton_hover {
+    background: var(--gris-bouton);
+    border: 1px solid var(--accent)
+}
+
+#chatbox .user {
+    font-weight: 500
+}
+
+.right-box {
+    float: right;
+    width: auto;
+    text-align: right;
+}
+
+#help-button {
+    cursor: pointer;
+    font-weight: 700;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+.text-field {
+    display: flex;
+    gap: 10px;
+}
+
+
+
+/* A installer dans la feuille de CSS de votre forum */
+
+#frame_chatbox.loading{
+  position: relative;
+  &:after {
+    content: '';
+    display: block;
+    inset: 0;
+    position: absolute;
+   background: var(--entete-fond);
+    z-index: 10;
+  }
+}
+
+[data-color-scheme="saison"] #frame_chatbox {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}
+
+[data-color-scheme="saison"] #frame_chatbox_popup {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}
+
+[data-color-scheme="saison"] position: relative; &:after {
+  filter: brightness(0.54) contrast(1.21) hue-rotate(-47deg) saturate(3) sepia(12%);
+}
