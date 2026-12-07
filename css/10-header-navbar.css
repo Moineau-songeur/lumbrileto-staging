@@ -310,6 +310,18 @@ background-image: var(--entete-titre);
   /*centre horizontalement*/
 }
 
+/* Le theme natif de Forumactif pose "margin: 25px 0 0" sur tout <li> de
+   .navbar (regle hors de ce depot, livree par la plateforme). Les <li> du
+   menu genere (.nav_nav ul, flex + align-items: center) et ceux du
+   switcheroo (grid + place-items: center) se centrent deja chacun par
+   eux-memes : cette marge ne faisait que les decaler. Neutralisee ici, une
+   fois pour toutes, plutot qu'au cas par cas pour chaque consommateur --
+   meme specificite que la regle native (classe + type), mais cette feuille
+   se charge apres elle, donc l'emporte. */
+.navbar li {
+  margin: 0;
+}
+
 .nav_nav ul {
   display: flex;
   /* permet de mettre les liens sur une ligne */

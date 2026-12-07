@@ -87,17 +87,10 @@
   flex: 0 0 auto;
 }
 
-/* Le theme natif de Forumactif pose "margin: 25px 0 0" sur tout <li> de
-   .navbar (regle hors de ce depot, livree par la plateforme) ; le greffon
-   switcheroo cree justement ses ronds en <li>, qui heritaient de cette
-   marge et tombaient hors de la barre. #switcheroo (id, donc plus
-   specifique que .navbar li) neutralise la marge sans toucher aux autres
-   <li> de la barre de nav. */
-#switcheroo .switcheroo__squircle {
-  margin: 0;
-}
+/* La marge native de .navbar li (voir 10-header-navbar.css) est neutralisee
+   la-bas pour tout le monde -- plus besoin d'un correctif ici. */
 
-.switcheroo__squircle:hover{  
+.switcheroo__squircle:hover{
   border-radius: 50%;
 } 
 
