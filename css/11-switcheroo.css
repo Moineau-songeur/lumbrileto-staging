@@ -169,10 +169,19 @@
   color: var(--surface-inverse);
 } 
 
-/* icon plus */ 
-.switcheroo__squircle--button i { 
-  font-size: 19px; 
-} 
+/* icon plus -- bootstrap-icons vise l'usage en ligne avec du texte : son
+   ::before porte vertical-align: -.125em (voir sa regle de base, hors de ce
+   depot), pense pour aligner sur une ligne de texte, pas pour un icone seul
+   dans un bouton rond. Le grid du parent centre bien la boite de <i>, mais
+   ce vertical-align decale le glyphe a l'interieur de cette boite. En
+   faisant de <i> lui-meme un flex qui centre son contenu, le vertical-align
+   est ignore (flexbox n'en tient pas compte) et le glyphe retombe au milieu. */
+.switcheroo__squircle--button i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
 .switcheroo__squircle--button:hover { 
   color: var(--primaire-profond); 
 } 
