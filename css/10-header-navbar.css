@@ -33,6 +33,13 @@ background-image: var(--entete-titre);
        .topbar y est integree, d'ou ce 90px = 65px + les memes 25px d'air. */
     margin: 90px auto 0 auto;
     padding: 30px;
+    /* position:relative seul ne cree pas de contexte d'empilement : le
+       z-index:-1 de .header::before s'echappait donc jusqu'a la racine du
+       document, derriere TOUT le reste -- y compris derriere le fond de
+       <body>, des que celui-ci couvre correctement toute la page (voir
+       02-base.css, height: auto). isolation:isolate referme ce contexte
+       ici, pour que le z-index negatif ne joue qu'a l'interieur de .header. */
+    isolation: isolate;
 }
 
 /* Le fond vit dans une pseudo-couche a part, derriere .header_wrap : un
