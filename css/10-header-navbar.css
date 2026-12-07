@@ -357,6 +357,13 @@ background-image: var(--entete-titre);
   color: var(--blanc-pur);
 }
 
+/* Le theme natif de Forumactif pose filter: invert(100%) sur .navbar img et
+   .login-for img (regle hors de ce depot, livree par la plateforme) --
+   pensee pour ses propres icones, pas pour les notres. Neutralisee ici. */
+.navbar img, .login-for img {
+  filter: none;
+}
+
 /* liens de navigation */
 a.mainmenu {
   padding: 5px;
