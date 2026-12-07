@@ -33,12 +33,21 @@
 /*** TOUTES LES PAGES --------------- ***/
 
 /* FOND DU FORUM ---*/
+/* Forumactif pose "height: 100%" sur <body> (regle hors de ce depot,
+   livree par la plateforme) : une hauteur figee a un seul ecran, qui ne
+   grandit jamais meme quand la page a plus de contenu a montrer. Le reste
+   du forum deborde alors visuellement sous <body>, et c'est le fond gris
+   de <html> -- jamais habille, lui -- qui apparait derriere, a la place du
+   notre. height: auto laisse <body> s'etirer pour contenir toute la page ;
+   min-height: 100vh (deja pose par Forumactif) continue de garantir qu'il
+   ne soit jamais plus petit qu'un ecran sur les pages courtes. */
 body {
   background: var(--fond-page);
   font-family: var(--police);
   font-size: var(--taille-normale);
   color: var(--texte-doux);
   margin: 0;
+  height: auto;
 }
 
 /* SCROLLBAR --- */
@@ -313,6 +322,6 @@ form[name="form_login"] .content {
 }
 
 .smiley-element img {
-  border: 4px solid transparent;
+  border: 4px solid white;
   border-radius: 4px;
 }
